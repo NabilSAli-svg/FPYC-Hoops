@@ -526,9 +526,12 @@ function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, bl
                       onMouseEnter={e => { if (canCreateHere) e.currentTarget.style.background = 'rgba(31,138,91,0.16)'; }}
                       onMouseLeave={e => { e.currentTarget.style.background = isBlackout ? 'repeating-linear-gradient(45deg,rgba(200,16,46,0.04),rgba(200,16,46,0.04) 4px,transparent 4px,transparent 12px)' : permitted ? 'rgba(31,138,91,0.09)' : 'transparent'; }}
                     >
-                      {events.map((ev, i) => (
-                        <EventChip key={ev.id || i} event={ev} coach={teamsInfo[ev.team]?.coach} onClick={e => { e.stopPropagation(); onEventClick(ev); }} />
-                      ))}
+                      {events.map((ev, i) => {
+                        const noteCoach = ev.notes && ev.notes.startsWith('Coach ') ? ev.notes.slice('Coach '.length) : null;
+                        return (
+                          <EventChip key={ev.id || i} event={ev} coach={noteCoach || teamsInfo[ev.team]?.coach} onClick={e => { e.stopPropagation(); onEventClick(ev); }} />
+                        );
+                      })}
                       {permitted && !isBlackout && (
                         <div style={{ fontSize: 10, color: '#1F8A5B', fontWeight: 600, textAlign: 'center', paddingTop: 2, pointerEvents: 'none' }}>
                           {remainingWindowsLabel(permittedWindows(fac, d), events)}
