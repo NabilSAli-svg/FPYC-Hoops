@@ -2548,7 +2548,7 @@ export const INITIAL_STAFF = [
 
   // ── Added from the 2026-11-14 Ottosport team staff export (deltas only) ──
   { id: 'rst70', name: "Kyle Schreiber", role: "Coach", program: 'Recreation', team: "5/6 Boys", email: "kyleschreiber91@gmail.com", phone: "(571) 265-3104", bgCheckStatus: 'Not Started', bgCheckDate: null },
-  { id: 'rst71', name: "David Rieger", role: "Coach", program: 'Recreation', team: "HS Boys", email: "dcrieger76@gmail.com", phone: "(703)347-4885", bgCheckStatus: 'Not Started', bgCheckDate: null },
+  { id: 'rst71', name: "Dave Rieger", role: "Coach", program: 'Recreation', team: "HS Boys", email: "dcrieger76@gmail.com", phone: "(703)347-4885", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst72', name: "Sean Rufolo", role: "Assistant Coach", program: 'Recreation', team: "3/4 Girls", email: "srufolo1@yahoo.com", phone: "(703) 635-5013", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst73', name: "Sean Lewett", role: "Assistant Coach", program: 'Recreation', team: "5/6 Boys", email: "slewett@gmail.com", phone: "(703) 863-0629", bgCheckStatus: 'Not Started', bgCheckDate: null },
 
@@ -2581,7 +2581,6 @@ export const INITIAL_STAFF = [
   { id: 'rst95', name: "Thomas Mealey", role: "Assistant Coach", program: 'Recreation', team: "K-3 3v3", email: "tcmealey@gmail.com", phone: "(612) 940-6090", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst96', name: "Luke Maison", role: "Coach", program: 'Recreation', team: "HS Boys", email: "lukejmaison@gmail.com", phone: "(703) 579-7220", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst97', name: "Kalyna Watts", role: "Coach", program: 'Recreation', team: "7/8 Boys", email: "kalynamalm@gmail.com", phone: "(703)944-4982", bgCheckStatus: 'Not Started', bgCheckDate: null },
-  { id: 'rst98', name: "Dave Rieger", role: "Coach", program: 'Recreation', team: "HS Boys", email: "", phone: "", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst99', name: "Tyler Maxwell", role: "Coach", program: 'Recreation', team: "HS Boys", email: "", phone: "", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst100', name: "Ezra Wincele", role: "Coach", program: 'Recreation', team: "7/8 Boys", email: "", phone: "", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst101', name: "Mauricio Arias", role: "Coach", program: 'Recreation', team: "HS Boys", email: "ariasmauricio91@gmail.com", phone: "(703) 336-2286", bgCheckStatus: 'Not Started', bgCheckDate: null },
