@@ -1944,7 +1944,6 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_34g_037', date: 'Wed, Feb 24', time: '7:30-8:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Coach Sean Harrington', team: '3/4 Girls' },
   { id: 'sp_34g_038', date: 'Wed, Mar 3', time: '7:30-8:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Coach Sean Harrington', team: '3/4 Girls' },
   { id: 'sp_34g_039', date: 'Wed, Mar 10', time: '7:30-8:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Coach Sean Harrington', team: '3/4 Girls' },
-  { id: 'sp_34g_040', date: 'Mon, Nov 30', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Deborah Anderson', team: '3/4 Girls' },
   { id: 'sp_34g_041', date: 'Mon, Dec 7', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Deborah Anderson', team: '3/4 Girls' },
   { id: 'sp_34g_042', date: 'Mon, Dec 14', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Deborah Anderson', team: '3/4 Girls' },
   { id: 'sp_34g_043', date: 'Mon, Jan 4', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Deborah Anderson', team: '3/4 Girls' },
@@ -1958,7 +1957,6 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_34g_051', date: 'Mon, Mar 1', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Deborah Anderson', team: '3/4 Girls' },
   { id: 'sp_34g_052', date: 'Mon, Mar 8', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Deborah Anderson', team: '3/4 Girls' },
   { id: 'sp_34g_053', date: 'Mon, Mar 15', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Deborah Anderson', team: '3/4 Girls' },
-  { id: 'sp_34g_054', date: 'Mon, Nov 30', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Laura Bowles', team: '3/4 Girls' },
   { id: 'sp_34g_055', date: 'Mon, Dec 7', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Laura Bowles', team: '3/4 Girls' },
   { id: 'sp_34g_056', date: 'Mon, Dec 14', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Laura Bowles', team: '3/4 Girls' },
   { id: 'sp_34g_057', date: 'Mon, Jan 4', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Laura Bowles', team: '3/4 Girls' },
@@ -1974,7 +1972,6 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_34g_067', date: 'Mon, Mar 15', time: '6:00-7:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Laura Bowles', team: '3/4 Girls' },
   // 7/8 Girls -- draft lock-in: Smith (Mon, KJMS #1), Brixius/Manoharan
   // (Tue, Providence, half-court), Cook/Arias (Wed, KJMS #1, half-court).
-  { id: 'sp_78g_001', date: 'Mon, Nov 30', time: '7:30-9:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Bryson Smith', team: '7/8 Girls' },
   { id: 'sp_78g_002', date: 'Mon, Dec 7', time: '7:30-9:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Bryson Smith', team: '7/8 Girls' },
   { id: 'sp_78g_003', date: 'Mon, Dec 14', time: '7:30-9:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Bryson Smith', team: '7/8 Girls' },
   { id: 'sp_78g_004', date: 'Mon, Jan 4', time: '7:30-9:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Bryson Smith', team: '7/8 Girls' },
@@ -2046,7 +2043,6 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_78g_070', date: 'Wed, Mar 17', time: '7:30-9:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Mauricio Arias', team: '7/8 Girls' },
   // 5/6 Boys -- McLenahan (Mon, KJMS #1, full gym); Cressman/Komaily (Wed,
   // Daniels Run, half-court); Shirazi/Schreiber (Wed, KJMS #1, half-court).
-  { id: 'sp_56b_001', date: 'Mon, Nov 30', time: '6:00-7:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Mike McLenahan', team: '5/6 Boys' },
   { id: 'sp_56b_002', date: 'Mon, Dec 7', time: '6:00-7:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Mike McLenahan', team: '5/6 Boys' },
   { id: 'sp_56b_003', date: 'Mon, Dec 14', time: '6:00-7:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Mike McLenahan', team: '5/6 Boys' },
   { id: 'sp_56b_004', date: 'Mon, Jan 4', time: '6:00-7:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Mike McLenahan', team: '5/6 Boys' },
