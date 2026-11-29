@@ -2241,6 +2241,20 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_78b_040', date: 'Thu, Mar 4', time: '6:00-7:30 PM', gym: 'KJMS #2', type: 'Practice', rsvp: 0, notes: 'Coach Ezra Wincele', team: '7/8 Boys' },
   { id: 'sp_78b_041', date: 'Thu, Mar 11', time: '6:00-7:30 PM', gym: 'KJMS #2', type: 'Practice', rsvp: 0, notes: 'Coach Ezra Wincele', team: '7/8 Boys' },
   { id: 'sp_78b_042', date: 'Thu, Mar 18', time: '6:00-7:30 PM', gym: 'KJMS #2', type: 'Practice', rsvp: 0, notes: 'Coach Ezra Wincele', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_001', date: 'Wed, Dec 2', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_002', date: 'Wed, Dec 9', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_003', date: 'Wed, Dec 16', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_004', date: 'Wed, Jan 6', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_005', date: 'Wed, Jan 13', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_006', date: 'Wed, Jan 20', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_007', date: 'Wed, Jan 27', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_008', date: 'Wed, Feb 3', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_009', date: 'Wed, Feb 10', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_010', date: 'Wed, Feb 17', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_011', date: 'Wed, Feb 24', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_012', date: 'Wed, Mar 3', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_013', date: 'Wed, Mar 10', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_014', date: 'Wed, Mar 17', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
   // K-3 3v3 Group A (Coach Nabil Ali & Coach Shaun Ali) -- full gym, Thu Villa.
   // 3/4 Boys -- Coach Shaun Ali, Tue Eagle View.
   { id: 'sp_k3_001', date: 'Thu, Dec 3', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Group A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
@@ -2580,6 +2594,7 @@ export const INITIAL_STAFF = [
   { id: 'rst102', name: "Andrea Slawski", role: "Assistant Coach", program: 'Recreation', team: "HS Boys", email: "andrea.slawski@gmail.com", phone: "(703)300-3222", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst103', name: "Zach Przystup", role: "Assistant Coach", program: 'Recreation', team: "K-3 3v3", email: "zprzystup@gmail.com", phone: "(571) 239-8914", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst104', name: "Nabil Ali", role: "Coach", program: 'Recreation', team: "K-3 3v3", email: "syednabilali@gmail.com", phone: "(703) 994-2211", bgCheckStatus: 'Not Started', bgCheckDate: null },
+  { id: 'rst105', name: "Coach Schulte", role: "Coach", program: 'Recreation', team: "7/8 Boys", email: "", phone: "", bgCheckStatus: 'Not Started', bgCheckDate: null },
 ];
 
 export function useStaff() {
