@@ -1794,8 +1794,6 @@ export const INITIAL_PRACTICES = [
   // schedule for this division: Spradlin & Johnson's teams Monday at
   // Fairfax Villa, the other four pods Thursday at Eagle View in two
   // half-court-shared slots.
-  { id: 'sp_56g_001', date: 'Mon, Nov 30', time: '7:00-8:00 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Coach Amy Spradlin', team: '5/6 Girls' },
-  { id: 'sp_56g_002', date: 'Mon, Nov 30', time: '7:00-8:00 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Coach LaToya Johnson', team: '5/6 Girls' },
   { id: 'sp_56g_003', date: 'Mon, Dec 7', time: '7:00-8:00 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Coach Amy Spradlin', team: '5/6 Girls' },
   { id: 'sp_56g_004', date: 'Mon, Dec 7', time: '7:00-8:00 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Coach LaToya Johnson', team: '5/6 Girls' },
   { id: 'sp_56g_005', date: 'Mon, Dec 14', time: '7:00-8:00 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Coach Amy Spradlin', team: '5/6 Girls' },
