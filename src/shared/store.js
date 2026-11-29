@@ -2255,6 +2255,9 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_78b_sch_012', date: 'Wed, Mar 3', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
   { id: 'sp_78b_sch_013', date: 'Wed, Mar 10', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
   { id: 'sp_78b_sch_014', date: 'Wed, Mar 17', time: '7:00-8:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_015', date: 'Sun, Dec 6', time: '6:00-7:00 PM', gym: 'Fairfax HS', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_016', date: 'Sun, Dec 13', time: '6:00-7:00 PM', gym: 'Fairfax HS', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_78b_sch_017', date: 'Sun, Dec 20', time: '6:00-7:00 PM', gym: 'Fairfax HS', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
   // K-3 3v3 Group A (Coach Nabil Ali & Coach Shaun Ali) -- full gym, Thu Villa.
   // 3/4 Boys -- Coach Shaun Ali, Tue Eagle View.
   { id: 'sp_k3_001', date: 'Thu, Dec 3', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Group A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
