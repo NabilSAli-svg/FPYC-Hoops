@@ -2258,7 +2258,6 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_k3_011', date: 'Thu, Feb 25', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Group A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
   { id: 'sp_k3_012', date: 'Thu, Mar 4', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Group A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
   { id: 'sp_k3_013', date: 'Thu, Mar 11', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Group A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
-  { id: 'sp_k3_014', date: 'Mon, Nov 30', time: '6:30-7:30 PM', gym: 'Eagle View ES', type: 'Practice', rsvp: 0, notes: 'Pod B -- Coach Daniel Marsh', team: 'K-3 3v3' },
   { id: 'sp_k3_015', date: 'Mon, Dec 7', time: '6:30-7:30 PM', gym: 'Eagle View ES', type: 'Practice', rsvp: 0, notes: 'Pod B -- Coach Daniel Marsh', team: 'K-3 3v3' },
   { id: 'sp_k3_016', date: 'Mon, Dec 14', time: '6:30-7:30 PM', gym: 'Eagle View ES', type: 'Practice', rsvp: 0, notes: 'Pod B -- Coach Daniel Marsh', team: 'K-3 3v3' },
   { id: 'sp_k3_017', date: 'Mon, Jan 4', time: '6:30-7:30 PM', gym: 'Eagle View ES', type: 'Practice', rsvp: 0, notes: 'Pod B -- Coach Daniel Marsh', team: 'K-3 3v3' },
