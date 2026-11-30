@@ -1685,7 +1685,7 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_5b2_m007', date: 'Mon, Nov 9', time: '7:30-9:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Nabil Ali', team: '5th Boys Select B' },
   { id: 'sp_5b2_m008', date: 'Mon, Nov 16', time: '7:30-9:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Nabil Ali', team: '5th Boys Select B' },
   { id: 'sp_5b2_m009', date: 'Mon, Nov 23', time: '7:30-9:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Nabil Ali', team: '5th Boys Select B' },
-  { id: 'sp_5b2_m010', date: 'Mon, Nov 30', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nabil Ali', team: '5th Boys Select B' },
+  { id: 'sp_5b2_m010', date: 'Mon, Nov 30', time: '7:30-9:00 PM', gym: 'Eagle View ES', type: 'Practice', rsvp: 0, notes: 'Coach Nabil Ali', team: '5th Boys Select B' },
   { id: 'sp_5b2_m011', date: 'Mon, Dec 7', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nabil Ali', team: '5th Boys Select B' },
   { id: 'sp_5b2_m012', date: 'Mon, Dec 14', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nabil Ali', team: '5th Boys Select B' },
   { id: 'sp_5b2_m013', date: 'Mon, Jan 4', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nabil Ali', team: '5th Boys Select B' },
