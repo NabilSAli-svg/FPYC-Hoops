@@ -213,10 +213,18 @@ function TeamsTab({ teamsInfo, role, scopes = [], customTeams = [], setCustomTea
   const [division, setDivision] = useState('');
   const [createError, setCreateError] = useState('');
 
-  // A League Director can only create teams in their own age group --
-  // the same scope_value their user_scopes row already grants them.
-  const myAgeGroup = scopes.find(s => s.scope_type === 'team' || s.scope_type === 'age_group')?.scope_value || '';
-  const myPool = info[myAgeGroup]; // the house league itself, e.g. '5/6 Girls'
+  // A League Director can only create teams in their own age group(s) --
+  // the same scope_value(s) their user_scopes rows already grant them. A
+  // director can be scoped to more than one age group (e.g. someone who
+  // directs both 3/4 Girls and 7/8 Girls), so this is a list, not a single
+  // value, and they pick which one a new team belongs to.
+  const myAgeGroups = [...new Set(
+    scopes.filter(s => s.scope_type === 'team' || s.scope_type === 'age_group').map(s => s.scope_value)
+  )];
+  const myAgeGroup = myAgeGroups[0] || '';
+  const [selectedAgeGroup, setSelectedAgeGroup] = useState('');
+  const activeAgeGroup = selectedAgeGroup || myAgeGroup;
+  const myPool = info[activeAgeGroup]; // the house league itself, e.g. '5/6 Girls'
   const canCreate = role === 'admin' || (role === 'league_director' && myAgeGroup);
   const activeSportIds = new Set(ACTIVE_SPORTS.map(s => s.id));
   const divisionOptions = [...new Set(
@@ -252,7 +260,7 @@ function TeamsTab({ teamsInfo, role, scopes = [], customTeams = [], setCustomTea
       division: teamDivision,
       sport: 'basketball',
       color: NEW_TEAM_COLORS[customTeams.length % NEW_TEAM_COLORS.length],
-      age_group: role === 'admin' ? teamDivision : myAgeGroup,
+      age_group: role === 'admin' ? teamDivision : activeAgeGroup,
       coach: 'Coach',
       no_draft: false,
       archived: false,
@@ -275,7 +283,7 @@ function TeamsTab({ teamsInfo, role, scopes = [], customTeams = [], setCustomTea
           </div>
         </div>
         {canCreate && !showNew && (
-          <Button kind="gold" icon="plus" onClick={() => { setShowNew(true); setDivision(role === 'admin' ? '' : myAgeGroup); }}>New team</Button>
+          <Button kind="gold" icon="plus" onClick={() => { setShowNew(true); setDivision(role === 'admin' ? '' : myAgeGroup); setSelectedAgeGroup(myAgeGroup); }}>New team</Button>
         )}
       </div>
 
@@ -294,6 +302,10 @@ function TeamsTab({ teamsInfo, role, scopes = [], customTeams = [], setCustomTea
               <label style={{ fontSize: 12, fontWeight: 700, color: '#374151' }}>{role === 'admin' ? 'Division' : 'Age group'}</label>
               {role === 'admin' ? (
                 <input value={division} onChange={e => setDivision(e.target.value)} list="division-options" style={{ width: '100%', boxSizing: 'border-box', padding: '8px 12px', borderRadius: 8, border: '1.5px solid var(--border)', fontSize: 14, marginTop: 4 }} />
+              ) : myAgeGroups.length > 1 ? (
+                <select value={activeAgeGroup} onChange={e => setSelectedAgeGroup(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', padding: '8px 12px', borderRadius: 8, border: '1.5px solid var(--border)', fontSize: 14, marginTop: 4 }}>
+                  {myAgeGroups.map(g => <option key={g} value={g}>{g}</option>)}
+                </select>
               ) : (
                 <div style={{ padding: '8px 12px', borderRadius: 8, border: '1.5px solid var(--border)', fontSize: 14, marginTop: 4, color: 'var(--fg-muted)' }}>{myAgeGroup}</div>
               )}
