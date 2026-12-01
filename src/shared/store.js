@@ -2447,6 +2447,21 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_34g_sat_013', date: 'Sat, Dec 19', time: '10:30 AM-12:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Harrington', team: '3/4 Girls' },
   { id: 'sp_34g_sat_014', date: 'Sat, Dec 19', time: '10:30 AM-12:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Bowles', team: '3/4 Girls' },
   { id: 'sp_34g_sat_015', date: 'Sat, Dec 19', time: '12:00-1:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Anderson', team: '3/4 Girls' },
+  { id: 'sp_78g_sat_001', date: 'Sat, Dec 5', time: '1:30-3:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Smith', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_002', date: 'Sat, Dec 5', time: '1:30-3:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Manoharan', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_003', date: 'Sat, Dec 5', time: '3:00-4:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Brixius', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_004', date: 'Sat, Dec 5', time: '3:00-4:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Cook', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_005', date: 'Sat, Dec 5', time: '4:30-6:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Arias', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_006', date: 'Sat, Dec 12', time: '1:30-3:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Cook', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_007', date: 'Sat, Dec 12', time: '1:30-3:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Smith', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_008', date: 'Sat, Dec 12', time: '3:00-4:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Brixius', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_009', date: 'Sat, Dec 12', time: '3:00-4:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Arias', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_010', date: 'Sat, Dec 12', time: '4:30-6:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Manoharan', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_011', date: 'Sat, Dec 19', time: '1:30-3:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Arias', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_012', date: 'Sat, Dec 19', time: '1:30-3:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Manoharan', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_013', date: 'Sat, Dec 19', time: '3:00-4:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Smith', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_014', date: 'Sat, Dec 19', time: '3:00-4:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Cook', team: '7/8 Girls' },
+  { id: 'sp_78g_sat_015', date: 'Sat, Dec 19', time: '4:30-6:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Brixius', team: '7/8 Girls' },
 ];
 
 // No seed messages — real ones come from coaches via the portal.
