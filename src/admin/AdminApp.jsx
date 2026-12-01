@@ -264,7 +264,7 @@ export default function AdminApp() {
         <div style={{ padding: '24px 28px 64px', flex: 1 }}>
           <ErrorBoundary resetKey={view + selectedTeamName}>
           {view === 'dashboard'   && <DashboardView team={TEAM} players={teamPlayers} games={teamGames} onGo={handleGo} />}
-          {view === 'roster'      && <RosterView team={TEAM} players={teamPlayers} setPlayers={setPlayers} sport={sport} />}
+          {view === 'roster'      && <RosterView team={TEAM} players={teamPlayers} setPlayers={setPlayers} sport={sport} teamsInfo={teamsInfo} allowedTeams={role === 'admin' ? null : ALL_TEAM_NAMES} />}
           {view === 'schedule'    && <ScheduleView games={teamGames} onScoreSave={saveScore} onGameUpdate={updateGame} onGameAdd={addGame} onGo={handleGo} initialTab={scheduleInitialTab} openNewGame={openNewGame} onNewGameClose={() => setOpenNewGame(false)} sport={sport} team={selectedTeamName} />}
           {view === 'lineup'      && <LineupView players={teamPlayers.filter(p => p.status === 'active')} games={teamGames} sport={sport} />}
           {view === 'attendance'  && <AttendanceView players={teamPlayers} games={teamGames} practices={teamPractices} />}
