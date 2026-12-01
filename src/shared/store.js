@@ -2257,6 +2257,20 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_78b_sch_015', date: 'Sun, Dec 6', time: '6:00-7:00 PM', gym: 'Fairfax HS', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
   { id: 'sp_78b_sch_016', date: 'Sun, Dec 13', time: '6:00-7:00 PM', gym: 'Fairfax HS', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
   { id: 'sp_78b_sch_017', date: 'Sun, Dec 20', time: '6:00-7:00 PM', gym: 'Fairfax HS', type: 'Practice', rsvp: 0, notes: 'Coach Schulte', team: '7/8 Boys' },
+  { id: 'sp_hsb_nick_001', date: 'Fri, Dec 4', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_002', date: 'Fri, Dec 11', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_003', date: 'Fri, Dec 18', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_004', date: 'Fri, Jan 8', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_005', date: 'Fri, Jan 15', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_006', date: 'Fri, Jan 22', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_007', date: 'Fri, Jan 29', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_008', date: 'Fri, Feb 5', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_009', date: 'Fri, Feb 12', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_010', date: 'Fri, Feb 19', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_011', date: 'Fri, Feb 26', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_012', date: 'Fri, Mar 5', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_013', date: 'Fri, Mar 12', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
+  { id: 'sp_hsb_nick_014', date: 'Fri, Mar 19', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Nicholas Storer', team: 'HS Boys' },
   // K-3 3v3 Group A (Coach Nabil Ali & Coach Shaun Ali) -- full gym, Thu Villa.
   // 3/4 Boys -- Coach Shaun Ali, Tue Eagle View.
   { id: 'sp_k3_001', date: 'Thu, Dec 3', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Group A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
@@ -2608,6 +2622,7 @@ export const INITIAL_STAFF = [
   { id: 'rst103', name: "Zach Przystup", role: "Assistant Coach", program: 'Recreation', team: "K-3 3v3", email: "zprzystup@gmail.com", phone: "(571) 239-8914", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst104', name: "Nabil Ali", role: "Coach", program: 'Recreation', team: "K-3 3v3", email: "syednabilali@gmail.com", phone: "(703) 994-2211", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst105', name: "Coach Schulte", role: "Coach", program: 'Recreation', team: "7/8 Boys", email: "", phone: "", bgCheckStatus: 'Not Started', bgCheckDate: null },
+  { id: 'rst106', name: "Nicholas Storer", role: "Coach", program: 'Recreation', team: "HS Boys", email: "nickstorer13@gmail.com", phone: "(571) 243-7333", bgCheckStatus: 'Not Started', bgCheckDate: null },
 ];
 
 export function useStaff() {
