@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Card, Pill, Button, Icon, Jersey, EmptyState, Skeleton } from '../shared/index.js';
 import { csvDownload } from '../shared/csvDownload.js';
 import { printRoster } from '../shared/printSheet.js';
-import { TEAM_INFO, TEAMS_INFO, REC_DIVISION, SELECT_DIVISION, activeTeamNames, activeTeamsByDivision } from '../shared/store.js';
+import { TEAM_INFO, TEAMS_INFO, REC_DIVISION, SELECT_DIVISION, activeTeamNamesFrom, activeTeamsByDivisionFrom } from '../shared/store.js';
 import { useIsMobile } from '../shared/useIsMobile.js';
 
 const GRADES    = ['K', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
@@ -15,8 +15,6 @@ const STATUSES  = ['active', 'pending', 'inactive'];
 
 const PROGRAMS = ['Recreation', 'Select', 'Training', 'Unassigned'];
 
-const BY_DIVISION = activeTeamsByDivision('basketball');
-
 const DIVISIONS_BY_PROGRAM = {
   'Recreation': [REC_DIVISION],
   'Select':     [SELECT_DIVISION],
@@ -24,19 +22,10 @@ const DIVISIONS_BY_PROGRAM = {
   'Unassigned': ['—'],
 };
 
-const TEAMS_BY_PROGRAM = {
-  'Recreation': BY_DIVISION[REC_DIVISION] || [],
-  'Select':     BY_DIVISION[SELECT_DIVISION] || [],
-  'Training':   ['Training - Beginner', 'Training - Intermediate', 'Training - Advanced'],
-  'Unassigned': ['Unassigned'],
-};
-
-const TEAMS = [...activeTeamNames('basketball'), 'Unassigned'];
-
 const STATUS_KIND = { active: 'navy', pending: 'warn', neutral: 'neutral' };
 
-function emptyForm(sport) {
-  return { firstName: '', lastName: '', number: '', grade: '5th', position: (POSITIONS_BY_SPORT[sport] || POSITIONS_BY_SPORT.basketball)[0], school: '', guardian: '', email: '', phone: '', status: 'active', waiver: false, program: 'Recreation', division: REC_DIVISION, team: TEAMS[0] };
+function emptyForm(sport, firstTeam) {
+  return { firstName: '', lastName: '', number: '', grade: '5th', position: (POSITIONS_BY_SPORT[sport] || POSITIONS_BY_SPORT.basketball)[0], school: '', guardian: '', email: '', phone: '', status: 'active', waiver: false, program: 'Recreation', division: REC_DIVISION, team: firstTeam };
 }
 
 function exportRosterCSV(players) {
@@ -49,7 +38,7 @@ function exportRosterCSV(players) {
   csvDownload('fpyc-roster.csv', [headers, ...rows]);
 }
 
-export default function RosterView({ team, players, setPlayers, sport = 'basketball' }) {
+export default function RosterView({ team, players, setPlayers, sport = 'basketball', teamsInfo, allowedTeams }) {
   const isMobile = useIsMobile();
   const POSITIONS = POSITIONS_BY_SPORT[sport] || POSITIONS_BY_SPORT.basketball;
   const numberLabel = sport === 'soccer' ? 'Number' : 'Jersey #';
@@ -59,12 +48,28 @@ export default function RosterView({ team, players, setPlayers, sport = 'basketb
     return () => clearTimeout(t);
   }, []);
 
+  // Team lists are derived from the live teams map (static + any
+  // director-created custom teams), not a module-level snapshot -- a
+  // League Director's newly created team needs to show up here right
+  // away, without a page reload. When scoped (allowedTeams given), only
+  // that director's own teams are offered.
+  const info = teamsInfo || TEAMS_INFO;
+  const byDivision = useMemo(() => activeTeamsByDivisionFrom(info, sport), [info, sport]);
+  const scoped = (names) => allowedTeams ? names.filter(n => allowedTeams.includes(n)) : names;
+  const TEAMS_BY_PROGRAM = useMemo(() => ({
+    'Recreation': scoped(byDivision[REC_DIVISION] || []),
+    'Select':     scoped(byDivision[SELECT_DIVISION] || []),
+    'Training':   scoped(['Training - Beginner', 'Training - Intermediate', 'Training - Advanced']),
+    'Unassigned': ['Unassigned'],
+  }), [byDivision, allowedTeams]);
+  const TEAMS = useMemo(() => [...scoped(activeTeamNamesFrom(info, sport)), 'Unassigned'], [info, sport, allowedTeams]);
+
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [sortKey, setSortKey] = useState(null);
   const [sortDir, setSortDir] = useState('asc');
   const [modal, setModal] = useState(null); // null | { mode: 'add' } | { mode: 'edit', player }
-  const [form, setForm] = useState(emptyForm(sport));
+  const [form, setForm] = useState(emptyForm(sport, 'Unassigned'));
   const [errors, setErrors] = useState({});
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [toast, setToast] = useState('');
@@ -106,7 +111,7 @@ export default function RosterView({ team, players, setPlayers, sport = 'basketb
   }
 
   function openAdd() {
-    setForm(emptyForm(sport));
+    setForm(emptyForm(sport, (TEAMS_BY_PROGRAM['Recreation'] || [])[0] || 'Unassigned'));
     setErrors({});
     setConfirmRemove(false);
     setModal({ mode: 'add' });

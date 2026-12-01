@@ -161,8 +161,14 @@ export function mergeTeamsInfo(customTeams) {
 
 // Active team names grouped by division, e.g. { 'Winter Rec': [...], 'Winter Select': [...] }.
 export function activeTeamsByDivision(sport = 'basketball') {
-  return activeTeamNames(sport).reduce((acc, name) => {
-    const div = TEAMS_INFO[name].division || '—';
+  return activeTeamsByDivisionFrom(TEAMS_INFO, sport);
+}
+
+// Same as activeTeamsByDivision, but against a merged teams map (static +
+// director-created teams) so newly created custom teams show up too.
+export function activeTeamsByDivisionFrom(teamsInfo, sport = 'basketball') {
+  return activeTeamNamesFrom(teamsInfo, sport).reduce((acc, name) => {
+    const div = teamsInfo[name].division || '—';
     (acc[div] ??= []).push(name);
     return acc;
   }, {});
