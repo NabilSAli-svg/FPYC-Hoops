@@ -1283,6 +1283,10 @@ export const INITIAL_PRACTICES = [
   { id: 'fc_beg_6', date: 'Tue, Oct 27', time: '6:00-7:00 PM', gym: 'Providence ES', type: 'Clinic', rsvp: 0, notes: 'Gym subject to change', team: 'Training - Beginner' },
   { id: 'fc_int_6', date: 'Tue, Oct 27', time: '7:00-8:00 PM', gym: 'Providence ES', type: 'Clinic', rsvp: 0, notes: 'Gym subject to change', team: 'Training - Intermediate' },
   { id: 'fc_adv_6', date: 'Tue, Oct 27', time: '8:00-9:00 PM', gym: 'Providence ES', type: 'Clinic', rsvp: 0, notes: 'Gym subject to change', team: 'Training - Advanced' },
+  // Ref Training
+  { id: 'ref_train_001', date: 'Sat, Dec 12', time: '1:00-2:30 PM', gym: 'Providence ES', type: 'Clinic', rsvp: 0, notes: 'Ref Training', team: 'Referees' },
+  { id: 'ref_train_002', date: 'Sun, Dec 13', time: '2:00-3:30 PM', gym: 'Daniels Run ES', type: 'Clinic', rsvp: 0, notes: 'Ref Training', team: 'Referees' },
+  { id: 'ref_train_003', date: 'Sat, Dec 19', time: '1:00-2:30 PM', gym: 'Providence ES', type: 'Clinic', rsvp: 0, notes: 'Ref Training', team: 'Referees' },
 
   // ── Fall 2026 Select Open Gyms (not tryouts) — KJMS sessions default to #1 ──
   { id: 'og_5b_0910', date: 'Thu, Sep 10', time: '7:30-9:00 PM', gym: 'Providence ES', type: 'Open Gym', rsvp: 0, notes: 'Coach Aidris Daud', team: '5th Boys Select A' },
