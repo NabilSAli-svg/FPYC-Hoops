@@ -53,6 +53,10 @@ export const TEAMS_INFO = {
   'HS Boys':    { id: 'hsboys', name: 'HS Boys',    division: REC_DIVISION, coach: 'Coach', color: '#111827', sport: 'basketball', pool: true },
   'HS Girls':   { id: 'hsgirls',name: 'HS Girls',   division: REC_DIVISION, coach: 'Coach', color: '#7C3AED', sport: 'basketball', pool: true },
 
+  // Not a playing team -- a calendar bucket so officials' own events (ref
+  // training, clinics) show up in the Master Scheduler like everything else.
+  'Referees':   { id: 'referees', name: 'Referees', division: 'Officials', coach: 'Ref Director', color: '#6B7280', sport: 'basketball', noDraft: true },
+
   // ── Winter 2026–27 · Select ────────────────────────────────────────────────
   // Each grade may field a second team — add a "… 2" entry once tryouts settle.
   '5th Boys Select A':  { id: 'sel-5b', name: '5th Boys Select A',  division: SELECT_DIVISION, coach: 'Aidris Daud & Mike Hartwich', coachEmail: 'aidris@keydmv.com',            coachPhone: '703-447-1184', color: '#0369A1', sport: 'basketball' },
