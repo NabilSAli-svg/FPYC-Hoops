@@ -2473,6 +2473,12 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_78g_sat_013', date: 'Sat, Dec 19', time: '3:00-4:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Smith', team: '7/8 Girls' },
   { id: 'sp_78g_sat_014', date: 'Sat, Dec 19', time: '3:00-4:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Cook', team: '7/8 Girls' },
   { id: 'sp_78g_sat_015', date: 'Sat, Dec 19', time: '4:30-6:00 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Coach Brixius', team: '7/8 Girls' },
+  { id: 'sp_56g_game_001', date: 'Sat, Dec 12', time: '8:00-9:00 AM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Preseason Game: Spradlin vs Johnson', team: '5/6 Girls' },
+  { id: 'sp_56g_game_002', date: 'Sat, Dec 12', time: '9:00-10:00 AM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Preseason Game: Pod A vs Pod B', team: '5/6 Girls' },
+  { id: 'sp_56g_game_003', date: 'Sat, Dec 12', time: '10:00-11:00 AM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Preseason Game: Pod C vs Pod D', team: '5/6 Girls' },
+  { id: 'sp_56g_game_004', date: 'Sat, Dec 19', time: '8:00-9:00 AM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Preseason Game: Spradlin vs Pod C', team: '5/6 Girls' },
+  { id: 'sp_56g_game_005', date: 'Sat, Dec 19', time: '9:00-10:00 AM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Preseason Game: Johnson vs Pod D', team: '5/6 Girls' },
+  { id: 'sp_56g_game_006', date: 'Sat, Dec 19', time: '10:00-11:00 AM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Preseason Game: Pod A vs Pod B', team: '5/6 Girls' },
 ];
 
 // No seed messages — real ones come from coaches via the portal.
