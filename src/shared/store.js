@@ -2244,6 +2244,18 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_56g_game_004', date: 'Sat, Dec 19', time: '8:00-9:00 AM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Preseason Game: Spradlin vs Pod C', team: '5/6 Girls' },
   { id: 'sp_56g_game_005', date: 'Sat, Dec 19', time: '9:00-10:00 AM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Preseason Game: Johnson vs Pod D', team: '5/6 Girls' },
   { id: 'sp_56g_game_006', date: 'Sat, Dec 19', time: '10:00-11:00 AM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Preseason Game: Pod A vs Pod B', team: '5/6 Girls' },
+  { id: 'sp_k3_a001', date: 'Thu, Dec 11', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a002', date: 'Thu, Dec 18', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a003', date: 'Thu, Jan 8', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a004', date: 'Thu, Jan 15', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a005', date: 'Thu, Jan 22', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a006', date: 'Thu, Jan 29', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a007', date: 'Thu, Feb 5', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a008', date: 'Thu, Feb 12', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a009', date: 'Thu, Feb 19', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a010', date: 'Thu, Feb 26', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a011', date: 'Thu, Mar 5', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  { id: 'sp_k3_a012', date: 'Thu, Mar 12', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
 ];
 
 // No seed messages — real ones come from coaches via the portal.
