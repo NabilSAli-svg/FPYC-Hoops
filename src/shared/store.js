@@ -2191,6 +2191,8 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_56b_119', date: 'Fri, Mar 12', time: '5:30-6:30 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Coach Mason Lee', team: '5/6 Boys' },
   { id: 'sp_56b_sat_002', date: 'Sat, Dec 5', time: '10:00-11:00 AM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach John Cressman', team: '5/6 Boys' },
   { id: 'sp_56b_sat_004', date: 'Sat, Dec 5', time: '9:00-10:00 AM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Ehsan Shirazi', team: '5/6 Boys' },
+  // KJMS #2 on Sat/Sun is booked full court (not the weekday half-court
+  // split) -- these slots run back-to-back, never overlapping in time.
   { id: 'sp_56b_sat_005', date: 'Sat, Dec 5', time: '9:00-10:00 AM', gym: 'KJMS #2', type: 'Practice', rsvp: 0, notes: 'Coach Kyle Schreiber', team: '5/6 Boys' },
   { id: 'sp_56b_sat_007', date: 'Sat, Dec 12', time: '2:00-3:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach John Cressman', team: '5/6 Boys' },
   { id: 'sp_56b_sat_009', date: 'Sat, Dec 12', time: '1:00-2:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Ehsan Shirazi', team: '5/6 Boys' },
@@ -2886,7 +2888,7 @@ const INITIAL_GYM_PERMITS = [
     start_date: '2026-12-05',
     end_date: '2027-03-20',
     sport: 'basketball',
-    notes: 'Select weekend space · Sat 12/12 starts at 1:00 PM instead of 8:00 AM',
+    notes: 'Select weekend space, full court (not the weekday half-court split) · Sat 12/12 starts at 1:00 PM instead of 8:00 AM',
   },
   {
     id: 'gp-winter26-kjms1-sun',
@@ -2912,7 +2914,7 @@ const INITIAL_GYM_PERMITS = [
     start_date: '2026-12-06',
     end_date: '2027-03-21',
     sport: 'basketball',
-    notes: 'Confirmed — Select weekend space',
+    notes: 'Confirmed — Select weekend space, full court (not the weekday half-court split)',
   },
   {
     id: 'gp-winter26-fhs-sun',
