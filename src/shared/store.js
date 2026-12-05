@@ -375,7 +375,7 @@ export const INITIAL_PLAYERS = [
   // 'K-3 3v3'. Everyone 3rd grade and up goes onto their age/gender team bucket
   // too (Rec has no A/B sub-teams like Select) -- evaluations + the draft balance
   // players within that roster, they don't move anyone to a different team.
-  { id: 'p303', number: null, name: "Carlos Aguilar", grade: "3rd", school: "Daniels Run ES", guardian: "Herlinda Garcia", phone: "(571) 299-5006", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: 'K-3 3v3' , pod: 'F' },
+  { id: 'p303', number: null, name: "Carlos Aguilar", grade: "3rd", school: "Daniels Run ES", guardian: "Herlinda Garcia", phone: "(571) 299-5006", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: 'K-3 3v3' , pod: 'D' },
   { id: 'p304', number: null, name: "Bao An Pham", grade: "9th", school: "Oakton HS", guardian: "Quoc Bao Pham", phone: "(667)846-7386", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: 'HS Boys' },
   { id: 'p305', number: null, name: "Quoc An Pham", grade: "7th", school: "Thoreau MS", guardian: "Quoc Bao Pham", phone: "(667)846-7386", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: '7/8 Boys' },
   { id: 'p306', number: null, name: "Minh An Pham", grade: "4th", school: "Mosaic ES", guardian: "Quoc Bao Pham", phone: "(667)846-7386", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: '3/4 Boys' },
