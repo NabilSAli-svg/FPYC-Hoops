@@ -527,7 +527,8 @@ function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, bl
                       onMouseLeave={e => { e.currentTarget.style.background = isBlackout ? 'repeating-linear-gradient(45deg,rgba(200,16,46,0.04),rgba(200,16,46,0.04) 4px,transparent 4px,transparent 12px)' : permitted ? 'rgba(31,138,91,0.09)' : 'transparent'; }}
                     >
                       {events.map((ev, i) => {
-                        const noteCoach = ev.notes && ev.notes.startsWith('Coach ') ? ev.notes.slice('Coach '.length) : null;
+                        const coachIdx = ev.notes ? ev.notes.indexOf('Coach ') : -1;
+                        const noteCoach = coachIdx !== -1 ? ev.notes.slice(coachIdx + 'Coach '.length) : null;
                         return (
                           <EventChip key={ev.id || i} event={ev} coach={noteCoach || teamsInfo[ev.team]?.coach} onClick={e => { e.stopPropagation(); onEventClick(ev); }} />
                         );
