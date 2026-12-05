@@ -957,7 +957,7 @@ export const INITIAL_PLAYERS = [
   { id: 'p650', number: null, name: "Noah Maxwell", grade: "10th Grade", school: "Fairfax High School", guardian: "Megan Maxwell", phone: "(325) 232-2310", position: '', status: 'active', waiver: true, program: "Recreation", division: REC_DIVISION, team: "HS Boys" },
 
   // ── Added from the 2026-11-12 Ottosport registration export (deltas only) ──
-  { id: 'p651', number: null, name: "Dimitrios Maroulis", grade: "1st Grade", school: "Rolling valley", guardian: "Nicolette Maroulis", phone: "(571) 705-9928", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "K-3 3v3" , pod: 'B' },
+  { id: 'p651', number: null, name: "Dimitrios Maroulis", grade: "1st Grade", school: "Rolling valley", guardian: "Nicolette Maroulis", phone: "(571) 705-9928", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "K-3 3v3" , pod: 'E' },
   { id: 'p652', number: null, name: "Zeke Szymanski", grade: "Kindergarten", school: "Wakefield Chappel", guardian: "Elly Szymanski", phone: "", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "K-3 3v3" , pod: 'H' },
   { id: 'p653', number: null, name: "Alan N. Veliz", grade: "4th Grade", school: "Fairfax villa elementary School", guardian: "Alan Veliz", phone: "2403838624", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "3/4 Boys" },
   { id: 'p654', number: null, name: "Zayne Khayata", grade: "6th Grade", school: "Eagle view", guardian: "Issam Khayata", phone: "(617) 600-4668", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "5/6 Boys" },
