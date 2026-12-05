@@ -137,54 +137,55 @@ function parseTimeRange(timeStr) {
   const [startStr, endStr] = timeStr.split(/\s*-\s*/);
   return { start: to24h(startStr), end: to24h(endStr) };
 }
-// Minutes since midnight for the start of a "6:30 PM - 7:30 PM" string, so a
-// day's events can be listed earliest-first instead of insertion order.
-// Events with no parseable time sort last rather than first.
-// Real data has several time formats in the wild beyond the "6:30 PM -
-// 7:30 PM" one this modal writes: no space around the dash, no AM/PM on the
-// start half (it's meant to be read off the end, e.g. "6:00-7:30 PM"), a
-// single time with no range, and bare 24h "HH:MM" (gym-permit-style). Handles
-// all of them rather than just the one format this modal happens to produce.
-function startMinutes(timeStr) {
-  if (!timeStr) return Infinity;
-  let first = timeStr.split(/\s*-\s*/)[0].trim();
-  if (!/am|pm/i.test(first)) {
-    const meridiem = timeStr.match(/am|pm/i);
-    if (meridiem) first += ` ${meridiem[0]}`;
+// Minutes since midnight for a "H:MM" clock time. With an am/pm given, reads
+// it as a 12-hour clock; with none (bare 24h gym-permit-style "HH:MM"), reads
+// the hour literally instead of wrapping it mod 12. Returns null if the
+// string isn't a parseable time.
+function clockToMinutes(clock, meridiem) {
+  const m = clock.match(/^(\d{1,2}):(\d{2})$/);
+  if (!m) return null;
+  let h = parseInt(m[1], 10);
+  if (meridiem) {
+    h %= 12;
+    if (meridiem.toUpperCase() === 'PM') h += 12;
   }
-  let m = first.match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);
-  if (m) {
-    let h = parseInt(m[1], 10) % 12;
-    if (m[3].toUpperCase() === 'PM') h += 12;
-    return h * 60 + parseInt(m[2], 10);
-  }
-  m = first.match(/^(\d{1,2}):(\d{2})$/);
-  if (m) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-  return Infinity;
+  return h * 60 + parseInt(m[2], 10);
 }
 
-// End-of-range counterpart to startMinutes() — same format quirks apply
-// (no space around the dash, no AM/PM on the first half, bare 24h "HH:MM").
-// A single time with no range (rare in current data) has no real end, so it
-// resolves to the same instant as its start rather than blocking anything.
-function endMinutes(timeStr) {
-  if (!timeStr) return -Infinity;
+// Parses a "6:30 PM - 7:30 PM" style string into [startMinutes, endMinutes],
+// so a day's events can be listed earliest-first instead of insertion order
+// and so permit-availability math (remainingWindowsLabel) can subtract real
+// booked ranges. Real data has several formats beyond the one this modal
+// writes: no space around the dash, no AM/PM on the start half (normally
+// meant to be read off the end, e.g. "6:00-7:30 PM"), a single time with no
+// range, and bare 24h "HH:MM" (gym-permit-style). Handles all of them.
+//
+// The "read AM/PM off the end" convention breaks for a range that crosses
+// noon with no AM/PM on the start half, e.g. "11:00-12:00 PM": borrowing the
+// end's PM for the start would parse it as 11:00 PM (23:00), landing after
+// 12:00 PM instead of before it. So when borrowing the end's meridiem for an
+// unmarked start produces a start at or after the end, we flip it to the
+// opposite meridiem instead (11:00 AM, in that example).
+function parseChipTimeRange(timeStr) {
+  if (!timeStr) return [Infinity, -Infinity];
   const parts = timeStr.split(/\s*-\s*/);
+  let first = parts[0].trim();
   let last = (parts[1] ?? parts[0]).trim();
-  if (!/am|pm/i.test(last)) {
-    const meridiem = timeStr.match(/am|pm/i);
-    if (meridiem) last += ` ${meridiem[0]}`;
+  const firstMeridiem = first.match(/am|pm/i)?.[0];
+  const lastMeridiem = last.match(/am|pm/i)?.[0] ?? timeStr.match(/am|pm/i)?.[0];
+  first = first.replace(/\s*(am|pm)$/i, '');
+  last = last.replace(/\s*(am|pm)$/i, '');
+
+  const end = clockToMinutes(last, lastMeridiem);
+  let start = clockToMinutes(first, firstMeridiem ?? lastMeridiem);
+  if (start != null && end != null && firstMeridiem == null && lastMeridiem != null && start >= end) {
+    const flipped = lastMeridiem.toUpperCase() === 'PM' ? 'AM' : 'PM';
+    start = clockToMinutes(first, flipped);
   }
-  let m = last.match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);
-  if (m) {
-    let h = parseInt(m[1], 10) % 12;
-    if (m[3].toUpperCase() === 'PM') h += 12;
-    return h * 60 + parseInt(m[2], 10);
-  }
-  m = last.match(/^(\d{1,2}):(\d{2})$/);
-  if (m) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-  return -Infinity;
+  return [start ?? Infinity, end ?? (start ?? -Infinity)];
 }
+function startMinutes(timeStr) { return parseChipTimeRange(timeStr)[0]; }
+function endMinutes(timeStr) { return parseChipTimeRange(timeStr)[1]; }
 function hhmmToMinutes(hhmm) {
   if (!hhmm) return null;
   const [h, m] = hhmm.split(':').map(Number);
