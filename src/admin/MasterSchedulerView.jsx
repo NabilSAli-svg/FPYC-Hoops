@@ -504,6 +504,13 @@ function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, bl
                   const iso = isoDate(d);
                   const permitted = isDayPermitted(fac, d);
                   const isBlackout = isFacilityClosed(blackoutMap, iso, fac);
+                  // A true all-gym closure (school holiday etc) gets the red
+                  // striped "closed" look. A blackout scoped to just this one
+                  // facility (e.g. a single gym with no permit that date)
+                  // renders the same as any other not-permitted cell instead —
+                  // it isn't a special "closed" event, just unavailable like
+                  // every other day/gym combo without a standing permit.
+                  const isWhollyClosed = isAllClosed(blackoutMap, iso);
                   const events = [...(eventsByDateFacility[`${iso}||${fac}`] || [])].sort(
                     (a, b) => startMinutes(a.time) - startMinutes(b.time)
                   );
@@ -512,21 +519,22 @@ function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, bl
                   // (grandfathered, or the permit changed after the fact) can
                   // still be opened and edited via their own chip's click.
                   const canCreateHere = permitted && !isBlackout;
+                  const cellBackground = isWhollyClosed
+                    ? 'repeating-linear-gradient(45deg,rgba(200,16,46,0.04),rgba(200,16,46,0.04) 4px,transparent 4px,transparent 12px)'
+                    : permitted && !isBlackout ? 'rgba(31,138,91,0.09)' : 'transparent';
                   return (
                     <td
                       key={iso}
                       onClick={() => canCreateHere && onCellClick(d, fac)}
-                      title={canCreateHere ? undefined : isBlackout ? 'Closed this day' : 'No permit covers this gym on this day'}
+                      title={canCreateHere ? undefined : isWhollyClosed ? 'Closed this day' : 'No permit covers this gym on this day'}
                       style={{
                         ...tdStyle, verticalAlign: 'top', cursor: canCreateHere ? 'pointer' : 'not-allowed',
-                        background: isBlackout
-                          ? 'repeating-linear-gradient(45deg,rgba(200,16,46,0.04),rgba(200,16,46,0.04) 4px,transparent 4px,transparent 12px)'
-                          : permitted ? 'rgba(31,138,91,0.09)' : 'transparent',
+                        background: cellBackground,
                         borderLeft: permitted && !isBlackout ? '3px solid rgba(31,138,91,0.5)' : undefined,
                         transition: 'background 100ms',
                       }}
                       onMouseEnter={e => { if (canCreateHere) e.currentTarget.style.background = 'rgba(31,138,91,0.16)'; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = isBlackout ? 'repeating-linear-gradient(45deg,rgba(200,16,46,0.04),rgba(200,16,46,0.04) 4px,transparent 4px,transparent 12px)' : permitted ? 'rgba(31,138,91,0.09)' : 'transparent'; }}
+                      onMouseLeave={e => { e.currentTarget.style.background = cellBackground; }}
                     >
                       {events.map((ev, i) => {
                         const coachIdx = ev.notes ? ev.notes.indexOf('Coach ') : -1;
