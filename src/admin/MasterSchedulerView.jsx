@@ -65,9 +65,6 @@ function isFacilityClosed(blackoutMap, iso, facility) {
   if (!scopes) return false;
   return scopes.has('all') || scopes.has(facility);
 }
-function isAnyClosed(blackoutMap, iso) {
-  return !!blackoutMap[iso];
-}
 // True only when every facility is closed that day (an 'all'-scope entry).
 // Gym-specific closures surface per-gym instead of painting the whole cell.
 function isAllClosed(blackoutMap, iso) {
@@ -475,7 +472,11 @@ function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, bl
               {weekDays.map(d => {
                 const iso = isoDate(d);
                 const isToday = iso === today;
-                const isBlackout = isAnyClosed(blackoutMap, iso);
+                // Whole-day "CLOSED" header is for a true all-facility closure
+                // (isAllClosed) -- a single gym's own scoped blackout (e.g. one
+                // facility with no permit that day) still shows per-cell below,
+                // but shouldn't paint every other gym's column as closed too.
+                const isBlackout = isAllClosed(blackoutMap, iso);
                 return (
                   <th key={iso} style={{
                     ...thStyle, textAlign: 'center',
