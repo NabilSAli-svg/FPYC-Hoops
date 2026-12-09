@@ -85,6 +85,7 @@ export default function AdminApp() {
   const [messagesAutoCompose, setMessagesAutoCompose] = useState(false);
   const [sport, setSport] = useState('basketball');
   const [selectedTeamName, setSelectedTeamName] = useState(TEAM_INFO.name);
+  const [podFilter, setPodFilter] = useState('');
   const [players, setPlayers] = usePlayers();
   const [games, setGames] = useGames();
   const [practices] = usePractices();
@@ -98,6 +99,12 @@ export default function AdminApp() {
     if (ti?.sport && ti.sport !== sport) setSport(ti.sport);
     if (selectedTeamName !== coachTeam) setSelectedTeamName(coachTeam);
   }, [role, coachTeam]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Pod filter only means anything on K-3 3v3 -- clear it on any other
+  // team so it doesn't silently carry over and hide players later.
+  useEffect(() => {
+    if (selectedTeamName !== 'K-3 3v3' && podFilter) setPodFilter('');
+  }, [selectedTeamName]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sportTeams = activeTeamNamesFrom(teamsInfo, sport);
   const ALL_TEAM_NAMES = role ? visibleTeams(role, teamsInfo, scopes, sportTeams) : [];
@@ -127,11 +134,15 @@ export default function AdminApp() {
     setSelectedTeamName(activeTeamNamesFrom(teamsInfo, newSport)[0] || '');
   }
 
-  // A K-3 3v3 coach assigned a specific pod only sees that pod's players --
-  // every other coach/team is unaffected since `pod` is only ever set on
-  // K-3 3v3 players and K-3 3v3 coaches.
+  // A K-3 3v3 coach assigned a specific pod is locked to that pod -- every
+  // other coach/team is unaffected since `pod` is only ever set on K-3 3v3
+  // players and K-3 3v3 coaches. Anyone else (admin, league director, etc.)
+  // can instead browse pod-by-pod via the podFilter dropdown below, which
+  // defaults to showing every pod.
+  const isPodLockedCoach = role === 'coach' && !!coachPod;
+  const activePodFilter = isPodLockedCoach ? coachPod : podFilter;
   const teamPlayers = players.filter(p => p.team === selectedTeamName
-    && (role !== 'coach' || !coachPod || selectedTeamName !== 'K-3 3v3' || p.pod === coachPod));
+    && (selectedTeamName !== 'K-3 3v3' || !activePodFilter || p.pod === activePodFilter));
   const teamGames   = games.filter(g => !g.team || g.team === selectedTeamName);
   const teamPractices = practices.filter(p => p.team === selectedTeamName);
   const activeTeam  = teamsInfo[selectedTeamName] || teamsInfo[TEAM_INFO.name];
@@ -259,6 +270,29 @@ export default function AdminApp() {
           </div>
 
           <span style={{ fontSize: 12, color: 'var(--fg-muted)', flexShrink: 0 }}>{activeTeam.division}</span>
+
+          {selectedTeamName === 'K-3 3v3' && !isPodLockedCoach && (
+            <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
+              <select
+                value={podFilter}
+                onChange={e => setPodFilter(e.target.value)}
+                style={{
+                  appearance: 'none', WebkitAppearance: 'none',
+                  padding: '6px 26px 6px 10px', borderRadius: 8, border: '1.5px solid var(--border)',
+                  background: 'transparent', color: 'var(--fg)',
+                  fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 13, cursor: 'pointer',
+                }}
+              >
+                <option value="">All pods</option>
+                {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map(p => <option key={p} value={p}>Pod {p}</option>)}
+              </select>
+              <Icon name="chevron-down" size={14} color="var(--fg-muted)" style={{ position: 'absolute', right: 8, pointerEvents: 'none' }} />
+            </div>
+          )}
+
+          {isPodLockedCoach && (
+            <span style={{ fontSize: 12, color: 'var(--fg-muted)', flexShrink: 0 }}>Pod {coachPod}</span>
+          )}
 
           {role === 'admin' && (
             <span style={{ marginLeft: 'auto', flexShrink: 0, fontSize: 10, fontWeight: 800, padding: '3px 10px', borderRadius: 999, background: 'var(--varsity-gold)', color: 'var(--court-navy)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
