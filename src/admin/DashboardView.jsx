@@ -1,7 +1,23 @@
 import { useState, useEffect, useRef } from 'react';
 import { Card, Pill, Button, Icon, Eyebrow, Display, Skeleton } from '../shared/index.js';
-import { usePractices, useAnnouncements, useAttendance, nextScheduledGame, recentFinalGames, CLINIC_DIVISION } from '../shared/store.js';
+import { usePractices, useAnnouncements, useAttendance, useBlackoutDates, nextScheduledGame, recentFinalGames, CLINIC_DIVISION } from '../shared/store.js';
 import { useIsMobile } from '../shared/useIsMobile.js';
+
+const MONTH_MAP = { Jan:0, Feb:1, Mar:2, Apr:3, May:4, Jun:5, Jul:6, Aug:7, Sep:8, Oct:9, Nov:10, Dec:11 };
+
+// Mirrors MasterSchedulerView's own date parsing -- a practice's `date` is a
+// display string ("Sun, Dec 13"), not an ISO date, and blackout_dates are
+// keyed by ISO, so this is what lets the two be compared at all.
+function practiceDateIso(p) {
+  if (!p.date) return null;
+  const m = p.date.match(/\w{3},\s+(\w{3})\s+(\d+)/);
+  if (!m) return null;
+  const mo = MONTH_MAP[m[1]];
+  if (mo == null) return null;
+  const now = new Date();
+  const year = mo < now.getMonth() - 6 ? now.getFullYear() + 1 : now.getFullYear();
+  return `${year}-${String(mo + 1).padStart(2, '0')}-${String(parseInt(m[2])).padStart(2, '0')}`;
+}
 
 export default function DashboardView({ team, players, games, onGo }) {
   const [loading, setLoading] = useState(true);
@@ -18,6 +34,22 @@ function DashboardContent({ team, players, games, onGo }) {
   const [practices]     = usePractices();
   const [announcements] = useAnnouncements();
   const [attendanceRows] = useAttendance();
+  const [blackouts]     = useBlackoutDates();
+
+  // Upcoming blackout dates that actually collide with one of this team's
+  // own scheduled practices (not just any closure league-wide) -- today
+  // through 21 days out, so the banner stays a heads-up, not a changelog.
+  const teamPractices = practices.filter(p => p.team === team.name);
+  const todayIso = (() => { const d = new Date(); d.setHours(0,0,0,0); return d.toISOString().slice(0,10); })();
+  const horizonIso = (() => { const d = new Date(); d.setDate(d.getDate() + 21); d.setHours(0,0,0,0); return d.toISOString().slice(0,10); })();
+  const upcomingBlackouts = [];
+  teamPractices.forEach(p => {
+    const iso = practiceDateIso(p);
+    if (!iso || iso < todayIso || iso > horizonIso) return;
+    const hit = blackouts.find(b => b.date === iso && (b.scope === 'all' || b.scope === p.gym));
+    if (hit) upcomingBlackouts.push({ date: p.date, gym: p.gym, reason: hit.reason, key: `${hit.id}-${p.id}` });
+  });
+  upcomingBlackouts.sort((a, b) => (practiceDateIso({ date: a.date }) || '').localeCompare(practiceDateIso({ date: b.date }) || ''));
   const attendance = {};
   attendanceRows.forEach(r => {
     (attendance[r.player_id] ??= {})[r.session_id] = r.status;
@@ -61,6 +93,27 @@ function DashboardContent({ team, players, games, onGo }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+
+      {/* Blackout date banner — only fires when a closure actually hits one
+          of this team's own scheduled practices, so it stays a real alert
+          instead of noise about gyms this team never uses. */}
+      {upcomingBlackouts.length > 0 && (
+        <Card padding="14px 18px" style={{ background: '#FFF4E5', border: '1px solid var(--basketball-orange)' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+            <Icon name="alert-triangle" size={18} color="var(--basketball-orange)" style={{ flexShrink: 0, marginTop: 2 }} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <div style={{ fontWeight: 700, fontSize: 13, color: 'var(--fg)' }}>
+                {upcomingBlackouts.length === 1 ? 'Upcoming practice affected by a gym closure' : `${upcomingBlackouts.length} upcoming practices affected by gym closures`}
+              </div>
+              {upcomingBlackouts.map(b => (
+                <div key={b.key} style={{ fontSize: 12.5, color: 'var(--fg-soft)' }}>
+                  <strong>{b.date}</strong> at {b.gym} — {b.reason || 'gym closed'}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Card>
+      )}
 
       {/* Season quick stats */}
       <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: 12 }}>
