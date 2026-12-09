@@ -40,6 +40,7 @@ export default function AdminApp() {
   const [authReady, setAuthReady] = useState(false);
   const [role, setRole] = useState(null); // see shared/roles.js
   const [coachTeam, setCoachTeam] = useState(null);
+  const [coachPod, setCoachPod] = useState(null);
   const [profile, setProfile] = useState(null);
   const [scopes, setScopes] = useState([]);
 
@@ -53,7 +54,7 @@ export default function AdminApp() {
     // RLS error on that wider select must never block role/scopes from
     // loading, since those are what let a non-coach role in at all.
     const { data: rows, error: profileErr } = await supabase
-      .from('profiles').select('id, role, team, first_name, parent_name, email, phone').eq('id', userId);
+      .from('profiles').select('id, role, team, pod, first_name, parent_name, email, phone').eq('id', userId);
     if (profileErr) console.error('[supabase] fetch profile:', profileErr.message);
     const profile = rows?.[0] || null;
 
@@ -64,6 +65,7 @@ export default function AdminApp() {
       if (scopeErr) console.error('[supabase] fetch user_scopes:', scopeErr.message);
       setScopes(scopeRows || []);
       if (profile.role === 'coach' && profile.team) setCoachTeam(profile.team);
+      if (profile.role === 'coach' && profile.pod) setCoachPod(profile.pod);
     }
     return profile;
   }
@@ -125,7 +127,11 @@ export default function AdminApp() {
     setSelectedTeamName(activeTeamNamesFrom(teamsInfo, newSport)[0] || '');
   }
 
-  const teamPlayers = players.filter(p => p.team === selectedTeamName);
+  // A K-3 3v3 coach assigned a specific pod only sees that pod's players --
+  // every other coach/team is unaffected since `pod` is only ever set on
+  // K-3 3v3 players and K-3 3v3 coaches.
+  const teamPlayers = players.filter(p => p.team === selectedTeamName
+    && (role !== 'coach' || !coachPod || selectedTeamName !== 'K-3 3v3' || p.pod === coachPod));
   const teamGames   = games.filter(g => !g.team || g.team === selectedTeamName);
   const teamPractices = practices.filter(p => p.team === selectedTeamName);
   const activeTeam  = teamsInfo[selectedTeamName] || teamsInfo[TEAM_INFO.name];

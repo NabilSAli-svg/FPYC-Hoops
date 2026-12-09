@@ -360,7 +360,7 @@ function CoachesTab({ teamsInfo }) {
   const [activeProgram, setActiveProgram] = useState('All');
 
   useEffect(() => {
-    supabase.from('profiles').select('id,email,role,team').then(({ data, error }) => {
+    supabase.from('profiles').select('id,email,role,team,pod').then(({ data, error }) => {
       if (error) { console.error('[supabase] fetch profiles:', error.message); return; }
       const map = {};
       (data || []).forEach(p => { map[(p.email || '').toLowerCase()] = p; });
@@ -415,11 +415,25 @@ function CoachesTab({ teamsInfo }) {
     const key = email.toLowerCase();
     const profile = profiles[key];
     if (!profile) return;
-    const { error } = await supabase.from('profiles').update({ team }).eq('id', profile.id);
+    // Clear any pod assignment on a team change -- a pod only means
+    // something within K-3 3v3, so it can't carry over to a new team.
+    const { error } = await supabase.from('profiles').update({ team, pod: null }).eq('id', profile.id);
     if (error) {
       console.error('[supabase] update profile team:', error.message);
     } else {
-      setProfiles(p => ({ ...p, [key]: { ...profile, team } }));
+      setProfiles(p => ({ ...p, [key]: { ...profile, team, pod: null } }));
+    }
+  }
+
+  async function setCoachPod(email, pod) {
+    const key = email.toLowerCase();
+    const profile = profiles[key];
+    if (!profile) return;
+    const { error } = await supabase.from('profiles').update({ pod: pod || null }).eq('id', profile.id);
+    if (error) {
+      console.error('[supabase] update profile pod:', error.message);
+    } else {
+      setProfiles(p => ({ ...p, [key]: { ...profile, pod: pod || null } }));
     }
   }
 
@@ -510,14 +524,26 @@ function CoachesTab({ teamsInfo }) {
 
               <div>
                 {profile && isCoach ? (
-                  <select
-                    value={profile.team || ''}
-                    onChange={e => setCoachTeam(person.email, e.target.value)}
-                    style={{ fontSize: 12, padding: '4px 8px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--fg)', width: '100%' }}
-                  >
-                    <option value="">— unassigned —</option>
-                    {allTeamOptions.map(t => <option key={t} value={t}>{t}</option>)}
-                  </select>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                    <select
+                      value={profile.team || ''}
+                      onChange={e => setCoachTeam(person.email, e.target.value)}
+                      style={{ fontSize: 12, padding: '4px 8px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--fg)', width: '100%' }}
+                    >
+                      <option value="">— unassigned —</option>
+                      {allTeamOptions.map(t => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                    {profile.team === 'K-3 3v3' && (
+                      <select
+                        value={profile.pod || ''}
+                        onChange={e => setCoachPod(person.email, e.target.value)}
+                        style={{ fontSize: 12, padding: '4px 8px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--fg)', width: '100%' }}
+                      >
+                        <option value="">All pods</option>
+                        {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map(p => <option key={p} value={p}>Pod {p}</option>)}
+                      </select>
+                    )}
+                  </div>
                 ) : profile && isAdmin ? (
                   <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>All teams</span>
                 ) : scopedTeam ? (
