@@ -1144,6 +1144,9 @@ export const INITIAL_PLAYERS = [
   { id: 'p828', number: null, name: "Aria Bautista", grade: "5th Grade", school: "Centreridge Elementary", guardian: "Alex Bautista", phone: "(703)398-4222", email: "alex.bautista0223@gmail.com", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "5/6 Girls" },
   { id: 'p829', number: null, name: "Owen Mazer", grade: "Pre-K", school: "Fairfax Villa ES", guardian: "Kimberly Mazer", phone: "(808) 321-7025", email: "kimberlymazer@gmail.com", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "K-3 3v3" , pod: 'B' },
   { id: 'p830', number: null, name: "August Brown", grade: "3rd Grade", school: "Providence Elementary", guardian: "Johnelle Brown", phone: "(571) 499-9435", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "K-3 3v3" , pod: 'H' },
+  { id: 'p831', number: null, name: "Mia Angulo", grade: "", school: "", guardian: "", phone: "", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "K-3 3v3" , pod: 'C' },
+  { id: 'p832', number: null, name: "Nalani Mfuko", grade: "", school: "", guardian: "", phone: "", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "K-3 3v3" , pod: 'D' },
+  { id: 'p833', number: null, name: "Avery Wemette", grade: "", school: "", guardian: "", phone: "", position: '', status: 'active', waiver: true, program: 'Recreation', division: REC_DIVISION, team: "K-3 3v3" , pod: 'F' },
 ];
 
 export const INITIAL_GAMES = [
