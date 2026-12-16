@@ -1212,11 +1212,9 @@ export const INITIAL_GAMES = [
   { id: 'g_hsb_0131_3', status: 'scheduled', month: 'Jan', date: 31, weekday: 'Sun', day: 'Sun, Jan 31', time: '2:30 PM - 3:45 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
   { id: 'g_hsb_0131_4', status: 'scheduled', month: 'Jan', date: 31, weekday: 'Sun', day: 'Sun, Jan 31', time: '3:45 PM - 5:00 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
   { id: 'g_hsb_0131_5', status: 'scheduled', month: 'Jan', date: 31, weekday: 'Sun', day: 'Sun, Jan 31', time: '5:00 PM - 6:15 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
+  // Super Bowl LXI is 2/7/27 -- only 2 slots this week, ending by 2:30.
   { id: 'g_hsb_0207_1', status: 'scheduled', month: 'Feb', date: 7, weekday: 'Sun', day: 'Sun, Feb 7', time: '12:00 PM - 1:15 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
   { id: 'g_hsb_0207_2', status: 'scheduled', month: 'Feb', date: 7, weekday: 'Sun', day: 'Sun, Feb 7', time: '1:15 PM - 2:30 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
-  { id: 'g_hsb_0207_3', status: 'scheduled', month: 'Feb', date: 7, weekday: 'Sun', day: 'Sun, Feb 7', time: '2:30 PM - 3:45 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
-  { id: 'g_hsb_0207_4', status: 'scheduled', month: 'Feb', date: 7, weekday: 'Sun', day: 'Sun, Feb 7', time: '3:45 PM - 5:00 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
-  { id: 'g_hsb_0207_5', status: 'scheduled', month: 'Feb', date: 7, weekday: 'Sun', day: 'Sun, Feb 7', time: '5:00 PM - 6:15 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
   { id: 'g_hsb_0214_1', status: 'scheduled', month: 'Feb', date: 14, weekday: 'Sun', day: 'Sun, Feb 14', time: '12:00 PM - 1:15 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
   { id: 'g_hsb_0214_2', status: 'scheduled', month: 'Feb', date: 14, weekday: 'Sun', day: 'Sun, Feb 14', time: '1:15 PM - 2:30 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
   { id: 'g_hsb_0214_3', status: 'scheduled', month: 'Feb', date: 14, weekday: 'Sun', day: 'Sun, Feb 14', time: '2:30 PM - 3:45 PM', opponent: 'TBD', location: 'Fairfax HS', home: true, team: 'HS Boys' },
