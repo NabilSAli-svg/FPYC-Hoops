@@ -2243,7 +2243,6 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_78b_wincele_dec20', date: 'Sun, Dec 20', time: '3:00-4:30 PM', gym: 'Fairfax HS', type: 'Practice', rsvp: 0, notes: 'Coach Ezra Wincele', team: '7/8 Boys' },
   { id: 'sp_78b_watts_dec20', date: 'Sun, Dec 20', time: '4:30-6:00 PM', gym: 'Fairfax HS', type: 'Practice', rsvp: 0, notes: 'Coach Kalyna Watts', team: '7/8 Boys' },
   { id: 'sp_hsb_dec20_maxwell', date: 'Sun, Dec 20', time: '12:00-1:30 PM', gym: 'Fairfax HS', type: 'Practice', rsvp: 0, notes: 'Coach Tyler Maxwell', team: 'HS Boys' },
-  { id: 'sp_hsb_dec20_maison', date: 'Sun, Dec 20', time: '12:00-1:30 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Luke Maison', team: 'HS Boys' },
   { id: 'sp_hsb_dec20_rieger', date: 'Sun, Dec 20', time: '1:30-3:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Dave Rieger', team: 'HS Boys' },
   { id: 'sp_hsb_dec20_arias', date: 'Sun, Dec 20', time: '3:00-4:30 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Mo Arias', team: 'HS Boys' },
   { id: 'sp_hsb_dec20_mercado', date: 'Sun, Dec 20', time: '4:30-6:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Humberto Mercado', team: 'HS Boys' },
