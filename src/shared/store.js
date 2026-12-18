@@ -1248,10 +1248,13 @@ export const INITIAL_GAMES = [
   // 1:15-2:30 (same days, staggered so both can use the full gym). Bye-week
   // practices are sequenced after both leagues' games: Boys bye 2:30-3:45pm,
   // Girls bye 3:45-5:00pm, both Saturday at KJMS #1.
+  // Week of 1/2: Girls aren't playing yet, so both Boys games consolidate
+  // onto Saturday instead of splitting across Sat/Sun -- normal Sat+Sun
+  // split resumes from 1/9 on.
   { id: 'g_78b_0102_kjms1', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '12:00 PM - 1:15 PM', opponent: 'Coach Wincele', location: 'KJMS #1', home: true, team: '7/8 Boys', notes: 'Coach Cleary vs Coach Wincele (full gym -- KJMS #1 & #2)' },
   { id: 'g_78b_0102_kjms2', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '12:00 PM - 1:15 PM', opponent: 'Coach Wincele', location: 'KJMS #2', home: true, team: '7/8 Boys', notes: 'Coach Cleary vs Coach Wincele (full gym -- KJMS #1 & #2)' },
-  { id: 'g_78b_0103_kjms1', status: 'scheduled', month: 'Jan', date: 3, weekday: 'Sun', day: 'Sun, Jan 3', time: '12:00 PM - 1:15 PM', opponent: 'Coach Schulte', location: 'KJMS #1', home: true, team: '7/8 Boys', notes: 'Coach Watts vs Coach Schulte (full gym -- KJMS #1 & #2)' },
-  { id: 'g_78b_0103_kjms2', status: 'scheduled', month: 'Jan', date: 3, weekday: 'Sun', day: 'Sun, Jan 3', time: '12:00 PM - 1:15 PM', opponent: 'Coach Schulte', location: 'KJMS #2', home: true, team: '7/8 Boys', notes: 'Coach Watts vs Coach Schulte (full gym -- KJMS #1 & #2)' },
+  { id: 'g_78b_0102b_kjms1', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '1:15 PM - 2:30 PM', opponent: 'Coach Schulte', location: 'KJMS #1', home: true, team: '7/8 Boys', notes: 'Coach Watts vs Coach Schulte (full gym -- KJMS #1 & #2)' },
+  { id: 'g_78b_0102b_kjms2', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '1:15 PM - 2:30 PM', opponent: 'Coach Schulte', location: 'KJMS #2', home: true, team: '7/8 Boys', notes: 'Coach Watts vs Coach Schulte (full gym -- KJMS #1 & #2)' },
   { id: 'sp_78b_bye_0102', date: 'Sat, Jan 2', time: '2:30-3:45 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Storer (bye week)', team: '7/8 Boys' },
   { id: 'g_78b_0109_kjms1', status: 'scheduled', month: 'Jan', date: 9, weekday: 'Sat', day: 'Sat, Jan 9', time: '12:00 PM - 1:15 PM', opponent: 'Coach Wincele', location: 'KJMS #1', home: true, team: '7/8 Boys', notes: 'Coach Storer vs Coach Wincele (full gym -- KJMS #1 & #2)' },
   { id: 'g_78b_0109_kjms2', status: 'scheduled', month: 'Jan', date: 9, weekday: 'Sat', day: 'Sat, Jan 9', time: '12:00 PM - 1:15 PM', opponent: 'Coach Wincele', location: 'KJMS #2', home: true, team: '7/8 Boys', notes: 'Coach Storer vs Coach Wincele (full gym -- KJMS #1 & #2)' },
