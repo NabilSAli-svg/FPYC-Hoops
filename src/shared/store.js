@@ -2439,16 +2439,17 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_34b_vil3_013', date: 'Fri, Mar 12', time: '7:30-9:00 PM', gym: 'Fairfax Villa ES', type: 'Practice', rsvp: 0, notes: 'Coach Joseph Yoon', team: '3/4 Boys' },
   { id: 'sp_34b_sat_salerno_001', date: 'Sat, Dec 5', time: '2:30-4:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Matt Salerno', team: '3/4 Boys' },
   { id: 'sp_34b_sat_salerno_002', date: 'Sat, Dec 12', time: '2:30-4:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Matt Salerno (Dec 12 only)', team: '3/4 Boys' },
-  { id: 'sp_34b_sat_salerno_003', date: 'Sat, Dec 19', time: '2:30-4:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Matt Salerno', team: '3/4 Boys' },
+  { id: 'sp_34b_sat_salerno_003', date: 'Sat, Dec 19', time: '12:00-1:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Matt Salerno', team: '3/4 Boys' },
   { id: 'sp_34b_sat_mazer_001', date: 'Sat, Dec 5', time: '2:30-4:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Sean Mazer', team: '3/4 Boys' },
   { id: 'sp_34b_sat_mazer_002', date: 'Sat, Dec 12', time: '11:00-12:00 PM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Sean Mazer (Dec 12 only)', team: '3/4 Boys' },
   { id: 'sp_34b_sat_mazer_003', date: 'Sat, Dec 19', time: '2:30-4:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Sean Mazer', team: '3/4 Boys' },
   { id: 'sp_34b_sat_shaun_001', date: 'Sat, Dec 5', time: '4:00-5:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Shaun Ali', team: '3/4 Boys' },
   { id: 'sp_34b_sat_shaun_002', date: 'Sat, Dec 12', time: '10:00-11:00 AM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Shaun Ali (Dec 12 only)', team: '3/4 Boys' },
-  { id: 'sp_34b_sat_shaun_003', date: 'Sat, Dec 19', time: '4:00-5:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Shaun Ali', team: '3/4 Boys' },
+  // Shaun Ali sits out this Saturday (12/19) -- cancelled from the 4-5:30 slot.
   { id: 'sp_34b_sat_saya_001', date: 'Sat, Dec 5', time: '4:00-5:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Saya Yousef', team: '3/4 Boys' },
   { id: 'sp_34b_sat_saya_002', date: 'Sat, Dec 12', time: '10:00-11:00 AM', gym: 'KJMS #1', type: 'Practice', rsvp: 0, notes: 'Coach Saya Yousef (Dec 12 only)', team: '3/4 Boys' },
   { id: 'sp_34b_sat_saya_003', date: 'Sat, Dec 19', time: '4:00-5:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Saya Yousef', team: '3/4 Boys' },
+  { id: 'sp_34b_sat_valvis_dec19', date: 'Sat, Dec 19', time: '4:00-5:30 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Alex Valvis', team: '3/4 Boys' },
   { id: 'sp_34b_sat_baker_001', date: 'Sat, Dec 5', time: '5:30-7:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Ross Baker', team: '3/4 Boys' },
   { id: 'sp_34b_sat_baker_002', date: 'Sat, Dec 12', time: '5:30-7:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Ross Baker (Dec 12 only)', team: '3/4 Boys' },
   { id: 'sp_34b_sat_baker_003', date: 'Sat, Dec 19', time: '5:30-7:00 PM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Coach Ross Baker', team: '3/4 Boys' },
@@ -2610,7 +2611,7 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_k3_sat_a001', date: 'Sun, Dec 6', time: '11:45-12:45 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
   // Pod A sits out Dec 13 -- Nabil and Shaun aren't using the slot, freeing
   // it up so the other Dec 13 pods get the full 60 minutes instead of 50.
-  { id: 'sp_k3_sat_a003', date: 'Sun, Dec 20', time: '11:45-12:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod A -- Coach Nabil Ali & Coach Shaun Ali', team: 'K-3 3v3' },
+  // Pod A sits out this Sunday (12/20) -- cancelled.
   { id: 'sp_k3_sat_e001', date: 'Sun, Dec 6', time: '12:45-1:45 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod E -- Coach Joey Grosso & Coach Jonathan Goldberger', team: 'K-3 3v3' },
   { id: 'sp_k3_sat_e002', date: 'Sun, Dec 13', time: '11:45-12:45 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod E -- Coach Joey Grosso & Coach Jonathan Goldberger', team: 'K-3 3v3' },
   { id: 'sp_k3_sat_e003', date: 'Sun, Dec 20', time: '1:30-2:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod E -- Coach Joey Grosso & Coach Jonathan Goldberger', team: 'K-3 3v3' },
@@ -2619,16 +2620,16 @@ export const INITIAL_PRACTICES = [
   { id: 'sp_k3_sat_f_prov_003', date: 'Sat, Dec 19', time: '8:00-9:00 AM', gym: 'Providence ES', type: 'Practice', rsvp: 0, notes: 'Pod F -- Coach Billy Harris & Coach Bobby Lee', team: 'K-3 3v3' },
   { id: 'sp_k3_sat_h_dr_001', date: 'Sat, Dec 5', time: '8:00-9:00 AM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod H -- Coach Haoran Li & Coach Zach Przystup', team: 'K-3 3v3' },
   { id: 'sp_k3_sat_h_dr_002', date: 'Sat, Dec 12', time: '8:00-9:00 AM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod H -- Coach Haoran Li & Coach Zach Przystup', team: 'K-3 3v3' },
-  { id: 'sp_k3_sat_h_dr_003', date: 'Sat, Dec 19', time: '8:00-9:00 AM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod H -- Coach Haoran Li & Coach Zach Przystup', team: 'K-3 3v3' },
+  // Pod H sits out this Saturday (12/19) -- cancelled.
   { id: 'sp_k3_sat_b001', date: 'Sun, Dec 6', time: '1:45-2:45 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod B -- Coach Daniel Marsh & Coach Matthew Sehler', team: 'K-3 3v3' },
   { id: 'sp_k3_sat_b002', date: 'Sun, Dec 13', time: '12:45-1:45 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod B -- Coach Daniel Marsh & Coach Matthew Sehler', team: 'K-3 3v3' },
-  { id: 'sp_k3_sat_b003', date: 'Sun, Dec 20', time: '2:30-3:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod B -- Coach Daniel Marsh & Coach Matthew Sehler', team: 'K-3 3v3' },
+  // Pod B sits out this Sunday (12/20) -- cancelled.
   { id: 'sp_k3_sat_c001', date: 'Sun, Dec 6', time: '2:45-3:45 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod C -- Coach Steven Diamond & Coach Thomas Mealey', team: 'K-3 3v3' },
   { id: 'sp_k3_sat_c002', date: 'Sun, Dec 13', time: '3:30-4:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod C -- Coach Steven Diamond & Coach Thomas Mealey', team: 'K-3 3v3' },
-  { id: 'sp_k3_sat_c003', date: 'Sun, Dec 20', time: '3:30-4:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod C -- Coach Steven Diamond & Coach Thomas Mealey', team: 'K-3 3v3' },
+  // Pod C sits out this Sunday (12/20) -- cancelled.
   { id: 'sp_k3_sat_d001', date: 'Sun, Dec 6', time: '3:45-4:45 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod D -- Coach John Baer & Coach Alex Valvis', team: 'K-3 3v3' },
   { id: 'sp_k3_sat_d002', date: 'Sun, Dec 13', time: '4:30-5:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod D -- Coach John Baer & Coach Alex Valvis', team: 'K-3 3v3' },
-  { id: 'sp_k3_sat_d003', date: 'Sun, Dec 20', time: '4:30-5:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod D -- Coach John Baer & Coach Alex Valvis', team: 'K-3 3v3' },
+  // Pod D sits out this Sunday (12/20) -- cancelled.
   { id: 'sp_k3_sat_g001', date: 'Sun, Dec 6', time: '4:45-5:45 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod G -- Coach Thomas Barrett & Coach Eduwell Jenkins', team: 'K-3 3v3' },
   { id: 'sp_k3_sat_g002', date: 'Sun, Dec 13', time: '5:30-6:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod G -- Coach Thomas Barrett & Coach Eduwell Jenkins', team: 'K-3 3v3' },
   { id: 'sp_k3_sat_g003', date: 'Sun, Dec 20', time: '5:30-6:30 PM', gym: 'Daniels Run ES', type: 'Practice', rsvp: 0, notes: 'Pod G -- Coach Thomas Barrett & Coach Eduwell Jenkins', team: 'K-3 3v3' },
