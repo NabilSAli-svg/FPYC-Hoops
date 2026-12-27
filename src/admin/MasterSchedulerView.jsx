@@ -244,7 +244,10 @@ export default function MasterSchedulerView({ role, coachTeam }) {
   const weekDays = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)), [weekStart]);
 
   // Visible teams: coaches only see their own
-  const visibleTeams = isCoach && coachTeam ? [coachTeam] : allTeams.map(t => t.name);
+  const visibleTeams = useMemo(
+    () => (isCoach && coachTeam ? [coachTeam] : allTeams.map(t => t.name)),
+    [isCoach, coachTeam, allTeams]
+  );
 
   // Basketball only — this view tracks gym permits, not soccer fields/parks etc.
   const basketballGames     = useMemo(() => games.filter(g => sportForTeam(g.team, teamsInfo) === 'basketball'), [games, teamsInfo]);
