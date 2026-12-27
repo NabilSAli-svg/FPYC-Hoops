@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Card, Button, Icon, Display, Eyebrow, Pill, Avatar } from '../shared/index.js';
-import { TEAM_INFO, TEAMS_INFO, ACTIVE_SPORTS, useStaff, usePlayers, useFeeSettings, DEFAULT_FEE_SETTINGS, useDiscountCodes, DEFAULT_DISCOUNT_CODES, applyDiscount } from '../shared/store.js';
+import { TEAM_INFO, TEAMS_INFO, ACTIVE_SPORTS, REC_DIVISION, useStaff, usePlayers, useFeeSettings, DEFAULT_FEE_SETTINGS, useDiscountCodes, DEFAULT_DISCOUNT_CODES, applyDiscount } from '../shared/store.js';
 import { supabase } from '../shared/supabase.js';
 import { ROLES, roleLabel as roleLabelOf } from '../shared/roles.js';
 

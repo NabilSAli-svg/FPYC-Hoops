@@ -22,17 +22,13 @@ export default function HomeTab({ family, messages, onTabChange, onAnnouncements
     return () => clearTimeout(t);
   }, []);
 
-  if (loading) return <HomeSkeleton />;
-
-  const { child } = family;
-
-  // Merge all-families + team-specific, pinned first
+  // Merge all-families + team-specific, pinned first. (Computed even
+  // while loading so the hook below it always runs -- early returns must
+  // come after every hook call, or hook call order changes between
+  // renders once `loading` flips to false.)
   const relevantAnnouncements = announcements
-    .filter(a => a.target === 'All families' || a.target === child.team)
+    .filter(a => a.target === 'All families' || a.target === family.child.team)
     .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
-  const visibleAnnouncements = showAllAnnouncements
-    ? relevantAnnouncements
-    : relevantAnnouncements.slice(0, 3);
 
   // Mark announcements as seen when rendered
   useEffect(() => {
@@ -40,6 +36,14 @@ export default function HomeTab({ family, messages, onTabChange, onAnnouncements
       onAnnouncementsSeen(relevantAnnouncements.map(a => a.id));
     }
   }, [loading]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (loading) return <HomeSkeleton />;
+
+  const { child } = family;
+
+  const visibleAnnouncements = showAllAnnouncements
+    ? relevantAnnouncements
+    : relevantAnnouncements.slice(0, 3);
 
   const nextGame = nextUpcomingGameEvent(EVENTS);
   const nextPractice = EVENTS.find(e => e.type === 'practice' && e.status === 'upcoming');

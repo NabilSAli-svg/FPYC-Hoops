@@ -202,7 +202,7 @@ export default function FamilyApp() {
       }
     }
     prevMsgIds.current = ids;
-  }, [myMessages]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [myMessages]);
   const markAnnouncementsSeen = (ids) => setSeenAnnIds(arr => {
     const s = new Set(arr);
     ids.forEach(id => s.add(id));
