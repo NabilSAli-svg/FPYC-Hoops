@@ -106,8 +106,11 @@ export default function AdminApp() {
     if (selectedTeamName !== 'K-3 3v3' && podFilter) setPodFilter('');
   }, [selectedTeamName]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const sportTeams = activeTeamNamesFrom(teamsInfo, sport);
-  const ALL_TEAM_NAMES = role ? visibleTeams(role, teamsInfo, scopes, sportTeams) : [];
+  const sportTeams = useMemo(() => activeTeamNamesFrom(teamsInfo, sport), [teamsInfo, sport]);
+  const ALL_TEAM_NAMES = useMemo(
+    () => (role ? visibleTeams(role, teamsInfo, scopes, sportTeams) : []),
+    [role, teamsInfo, scopes, sportTeams]
+  );
 
   // selectedTeamName starts out hardcoded to TEAM_INFO.name ('5/6 Boys') --
   // correct for anyone else, so a scoped role (League Director, Select
@@ -119,8 +122,9 @@ export default function AdminApp() {
     if (ALL_TEAM_NAMES.length > 0 && !ALL_TEAM_NAMES.includes(selectedTeamName)) {
       setSelectedTeamName(ALL_TEAM_NAMES[0]);
     }
-  }); // runs every render -- cheap no-op once selectedTeamName is valid, and
-      // ALL_TEAM_NAMES is a fresh array each render so it can't be a dep.
+    // ALL_TEAM_NAMES is a fresh array every render, so this still runs on
+    // every render -- it's a cheap no-op once selectedTeamName is valid.
+  }, [role, ALL_TEAM_NAMES, selectedTeamName]);
   // Admin's unrestricted -- they get the "All divisions" option in Draft Board.
   // Everyone else is limited to the draftable teams they can actually see,
   // so a League Director can't pull players from outside their own age group.

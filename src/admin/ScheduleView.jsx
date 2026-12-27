@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Card, Pill, Button, Icon, Display, Eyebrow, EmptyState, Skeleton } from '../shared/index.js';
 import { usePractices, usePlayers, TEAM_INFO, useRsvps, countRsvps } from '../shared/store.js';
 import { printGameDay, printPractice } from '../shared/printSheet.js';
@@ -101,10 +101,17 @@ export default function ScheduleView({ games, onScoreSave, onGameUpdate, onGameA
     setLiveGame(null);
   }
 
+  // Keep the latest onNewGameClose in a ref instead of a dependency, so
+  // a parent that passes a new function reference each render doesn't
+  // make this effect re-fire (and call it again) on every render while
+  // openNewGame is still true.
+  const onNewGameCloseRef = useRef(onNewGameClose);
+  onNewGameCloseRef.current = onNewGameClose;
+
   useEffect(() => {
     if (openNewGame) {
       setShowNewGame(true);
-      onNewGameClose?.();
+      onNewGameCloseRef.current?.();
     }
   }, [openNewGame]);
 

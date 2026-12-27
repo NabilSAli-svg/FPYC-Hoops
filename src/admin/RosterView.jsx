@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Card, Pill, Button, Icon, Jersey, EmptyState, Skeleton } from '../shared/index.js';
 import { csvDownload } from '../shared/csvDownload.js';
 import { printRoster } from '../shared/printSheet.js';
@@ -55,14 +55,17 @@ export default function RosterView({ team, players, setPlayers, sport = 'basketb
   // that director's own teams are offered.
   const info = teamsInfo || TEAMS_INFO;
   const byDivision = useMemo(() => activeTeamsByDivisionFrom(info, sport), [info, sport]);
-  const scoped = (names) => allowedTeams ? names.filter(n => allowedTeams.includes(n)) : names;
+  const scoped = useCallback(
+    (names) => (allowedTeams ? names.filter(n => allowedTeams.includes(n)) : names),
+    [allowedTeams]
+  );
   const TEAMS_BY_PROGRAM = useMemo(() => ({
     'Recreation': scoped(byDivision[REC_DIVISION] || []),
     'Select':     scoped(byDivision[SELECT_DIVISION] || []),
     'Training':   scoped(['Training - Beginner', 'Training - Intermediate', 'Training - Advanced']),
     'Unassigned': ['Unassigned'],
-  }), [byDivision, allowedTeams]);
-  const TEAMS = useMemo(() => [...scoped(activeTeamNamesFrom(info, sport)), 'Unassigned'], [info, sport, allowedTeams]);
+  }), [byDivision, scoped]);
+  const TEAMS = useMemo(() => [...scoped(activeTeamNamesFrom(info, sport)), 'Unassigned'], [info, sport, scoped]);
 
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
