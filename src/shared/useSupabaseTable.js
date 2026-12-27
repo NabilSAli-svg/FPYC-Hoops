@@ -143,7 +143,7 @@ export function useSupabaseJsonList(tableName, initial = []) {
       .subscribe();
 
     return () => supabase.removeChannel(channel);
-  }, [tableName]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tableName]);
 
   const setItems = useCallback(async (updaterOrValue) => {
     const current = itemsRef.current;
