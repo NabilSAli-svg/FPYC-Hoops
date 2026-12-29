@@ -299,3 +299,42 @@ export function printPractice(practice, players, team, sport = 'basketball') {
     </div>
   `);
 }
+
+// ── Master Schedule (Master Scheduler export) ───────────────────────────────
+function escHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+export function printMasterSchedule(rangeLabel, rows) {
+  const body = rows.map((r, i) => `
+    <tr${i % 2 === 1 ? ' style="background:#f9fafb"' : ''}>
+      <td>${escHtml(r.date)}</td>
+      <td>${escHtml(r.facility)}</td>
+      <td>${escHtml(r.time)}</td>
+      <td class="name">${escHtml(r.team)}</td>
+      <td><span class="pill ${r.type === 'Game' ? 'pill-away' : 'pill-home'}">${escHtml(r.type)}</span></td>
+      <td class="muted">${escHtml(r.detail)}</td>
+    </tr>`).join('');
+
+  openPrint(`Master Schedule — ${rangeLabel}`, `
+    <div class="header">
+      <div class="header-left">
+        <div class="team">Master Schedule</div>
+        <div class="sub">${rangeLabel}</div>
+      </div>
+      <div class="header-right">Printed ${nowStamp()}<br>${rows.length} event${rows.length === 1 ? '' : 's'}<br>FPYC Basketball</div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Facility</th><th>Time</th><th>Team</th><th>Type</th><th>Detail</th></tr>
+      </thead>
+      <tbody>${body || `<tr><td colspan="6" class="muted" style="text-align:center;padding:24px">No events this week</td></tr>`}</tbody>
+    </table>
+    <div class="footer">
+      <span>FPYC Basketball — Master Schedule</span>
+      <span>fpycsports.org</span>
+    </div>
+  `);
+}

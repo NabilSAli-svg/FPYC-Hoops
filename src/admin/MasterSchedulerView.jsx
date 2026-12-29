@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react';
 import { Card, Button, Icon, Display } from '../shared/index.js';
 import { useGames, usePractices, useGymPermits, useBlackoutDates, useCustomTeams, mergeTeamsInfo, ACTIVE_SPORTS } from '../shared/store.js';
+import { csvDownload } from '../shared/csvDownload.js';
+import { printMasterSchedule } from '../shared/printSheet.js';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -221,6 +223,36 @@ function remainingWindowsLabel(windows, events) {
   return free.map(([s, e]) => `${formatTime12h(minutesToHHMM(s))}–${formatTime12h(minutesToHHMM(e))}`).join(', ');
 }
 
+// Flattens the visible week's calendar grid (facility × day cells) into one
+// row per event, in on-screen order, for the CSV/PDF export -- same shape
+// the calendar itself renders from, so an export always matches what's on
+// screen.
+function buildScheduleRows(weekDays, facilities, eventsByDateFacility) {
+  const rows = [];
+  for (const d of weekDays) {
+    const iso = isoDate(d);
+    const dateLabel = `${WEEK_DAYS[d.getDay()]}, ${MONTH_NAMES[d.getMonth()]} ${d.getDate()}`;
+    for (const fac of facilities) {
+      const events = [...(eventsByDateFacility[`${iso}||${fac}`] || [])].sort(
+        (a, b) => startMinutes(a.time) - startMinutes(b.time)
+      );
+      for (const ev of events) {
+        rows.push({
+          date: dateLabel,
+          facility: fac,
+          time: ev.time,
+          team: ev.team,
+          type: ev._kind === 'game' ? 'Game' : 'Practice',
+          detail: ev._kind === 'game'
+            ? `vs ${ev.opponent || 'TBD'}${ev.home === false ? ' (away)' : ''}`
+            : (ev.notes || ev.type || ''),
+        });
+      }
+    }
+  }
+  return rows;
+}
+
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function MasterSchedulerView({ role, coachTeam }) {
@@ -351,6 +383,18 @@ export default function MasterSchedulerView({ role, coachTeam }) {
 
   const weekLabel = `${formatMonth(weekDays[0])} – ${formatMonth(weekDays[6])}, ${weekDays[0].getFullYear()}`;
 
+  function handleExportCSV() {
+    const rows = buildScheduleRows(weekDays, allFacilities, eventsByDateFacility);
+    csvDownload(`master-schedule-${isoDate(weekDays[0])}.csv`, [
+      ['Date', 'Facility', 'Time', 'Team', 'Type', 'Detail'],
+      ...rows.map(r => [r.date, r.facility, r.time, r.team, r.type, r.detail]),
+    ]);
+  }
+
+  function handleExportPDF() {
+    printMasterSchedule(weekLabel, buildScheduleRows(weekDays, allFacilities, eventsByDateFacility));
+  }
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
 
@@ -411,6 +455,8 @@ export default function MasterSchedulerView({ role, coachTeam }) {
           seasonColor={activeSeason.color}
           onCellClick={openCreate}
           onEventClick={openEdit}
+          onExportCSV={handleExportCSV}
+          onExportPDF={handleExportPDF}
         />
       )}
       {tab === 'permits' && (
@@ -444,7 +490,7 @@ export default function MasterSchedulerView({ role, coachTeam }) {
 
 // ── Calendar tab ──────────────────────────────────────────────────────────────
 
-function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, blackoutMap, isDayPermitted, permittedWindows, teamsInfo, prevWeek, nextWeek, goToday, seasonColor, onCellClick, onEventClick }) {
+function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, blackoutMap, isDayPermitted, permittedWindows, teamsInfo, prevWeek, nextWeek, goToday, seasonColor, onCellClick, onEventClick, onExportCSV, onExportPDF }) {
   const today = isoDate(new Date());
   return (
     <div>
@@ -453,7 +499,11 @@ function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, bl
         <button onClick={nextWeek} style={navBtn}><Icon name="chevron-right" size={18} /></button>
         <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, textTransform: 'uppercase', color: 'var(--court-navy)' }}>{weekLabel}</span>
         <button onClick={goToday} style={{ ...navBtn, padding: '5px 14px', fontSize: 12, fontWeight: 700 }}>Today</button>
-        <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--fg-muted)' }}>Click any cell to add an event</span>
+        <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>Click any cell to add an event</span>
+          <Button kind="ghost" size="sm" icon="download" onClick={onExportCSV} title="Export this week to Excel/CSV">Export CSV</Button>
+          <Button kind="ghost" size="sm" icon="printer" onClick={onExportPDF} title="Export this week to PDF">Export PDF</Button>
+        </span>
       </div>
 
       <div style={{ display: 'flex', gap: 16, marginBottom: 14, flexWrap: 'wrap' }}>
