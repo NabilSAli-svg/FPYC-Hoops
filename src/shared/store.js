@@ -3197,6 +3197,7 @@ export const INITIAL_STAFF = [
   { id: 'rst112', name: "Joseph Yingling", role: "Assistant Coach", program: 'Recreation', team: "Unassigned", email: "jyingling022@gmail.com", phone: "(571) 474-8685", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst113', name: "Daniel Fitterer", role: "Scorekeeper", program: 'Recreation', team: "7/8 Boys", email: "danfitterer@hotmail.com", phone: "(703) 304-9742", bgCheckStatus: 'Not Started', bgCheckDate: null },
   { id: 'rst114', name: "Monica Flint", role: "Assistant Coach", program: 'Recreation', team: "5/6 Girls", email: "monicaflint13@gmail.com", phone: "(540) 230-0391", bgCheckStatus: 'Not Started', bgCheckDate: null },
+  { id: 'rst115', name: "Clint Florence", role: "League Director", program: 'Recreation', team: "7/8 Boys", email: "cflorence77@gmail.com", phone: "", bgCheckStatus: "Not Started", bgCheckDate: null },
 ];
 
 export function useStaff() {
