@@ -223,15 +223,36 @@ function remainingWindowsLabel(windows, events) {
   return free.map(([s, e]) => `${formatTime12h(minutesToHHMM(s))}–${formatTime12h(minutesToHHMM(e))}`).join(', ');
 }
 
-// Flattens the visible week's calendar grid (facility × day cells) into one
-// row per event, in on-screen order, for the CSV/PDF export -- same shape
-// the calendar itself renders from, so an export always matches what's on
-// screen.
-function buildScheduleRows(weekDays, facilities, eventsByDateFacility) {
+// Every calendar day covered by a given season -- used so the export can
+// cover the whole season rather than just the currently visible week.
+// Winter is the one season that spans a year boundary (Dec of one year
+// through Mar of the next); the rest run within a single calendar year.
+// Mirrors the year math the season tab's own "jump to this season" click
+// handler uses, so the export always lines up with what that tab shows.
+function seasonDateRange(s) {
+  const now = new Date();
+  const yr = (s.jumpMonth === 11 && now.getMonth() < 6) ? now.getFullYear() - 1 : now.getFullYear();
+  if (s.id === 'winter') return [new Date(yr, 11, 1), new Date(yr + 1, 2, 31)];
+  const firstMonth = s.months[0], lastMonth = s.months[s.months.length - 1];
+  return [new Date(yr, firstMonth, 1), new Date(yr, lastMonth + 1, 0)];
+}
+
+function daysBetween(start, end) {
+  const days = [];
+  for (let d = new Date(start); d <= end; d = addDays(d, 1)) days.push(d);
+  return days;
+}
+
+// Flattens a facility × day grid into one row per event, in calendar order,
+// for the CSV/PDF export -- same shape the calendar itself renders from, so
+// an export always matches the real schedule for whatever range it covers.
+function buildScheduleRows(days, facilities, eventsByDateFacility) {
   const rows = [];
-  for (const d of weekDays) {
+  for (const d of days) {
     const iso = isoDate(d);
-    const dateLabel = `${WEEK_DAYS[d.getDay()]}, ${MONTH_NAMES[d.getMonth()]} ${d.getDate()}`;
+    // Includes the year -- a season export can span a New Year's boundary
+    // (winter runs Dec through Mar), so "Dec 1" alone would be ambiguous.
+    const dateLabel = `${WEEK_DAYS[d.getDay()]}, ${MONTH_NAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
     for (const fac of facilities) {
       const events = [...(eventsByDateFacility[`${iso}||${fac}`] || [])].sort(
         (a, b) => startMinutes(a.time) - startMinutes(b.time)
@@ -383,16 +404,20 @@ export default function MasterSchedulerView({ role, coachTeam }) {
 
   const weekLabel = `${formatMonth(weekDays[0])} – ${formatMonth(weekDays[6])}, ${weekDays[0].getFullYear()}`;
 
+  const [seasonStart, seasonEnd] = useMemo(() => seasonDateRange(activeSeason), [activeSeason]);
+  const seasonDays = useMemo(() => daysBetween(seasonStart, seasonEnd), [seasonStart, seasonEnd]);
+  const seasonRangeLabel = `${activeSeason.label} ${seasonStart.getFullYear()}${seasonStart.getFullYear() !== seasonEnd.getFullYear() ? `–${seasonEnd.getFullYear()}` : ''} (${formatMonth(seasonStart)} – ${formatMonth(seasonEnd)}, ${seasonEnd.getFullYear()})`;
+
   function handleExportCSV() {
-    const rows = buildScheduleRows(weekDays, allFacilities, eventsByDateFacility);
-    csvDownload(`master-schedule-${isoDate(weekDays[0])}.csv`, [
+    const rows = buildScheduleRows(seasonDays, allFacilities, eventsByDateFacility);
+    csvDownload(`master-schedule-${activeSeason.id}-${seasonStart.getFullYear()}.csv`, [
       ['Date', 'Facility', 'Time', 'Team', 'Type', 'Detail'],
       ...rows.map(r => [r.date, r.facility, r.time, r.team, r.type, r.detail]),
     ]);
   }
 
   function handleExportPDF() {
-    printMasterSchedule(weekLabel, buildScheduleRows(weekDays, allFacilities, eventsByDateFacility));
+    printMasterSchedule(seasonRangeLabel, buildScheduleRows(seasonDays, allFacilities, eventsByDateFacility));
   }
 
   return (
@@ -501,8 +526,8 @@ function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, bl
         <button onClick={goToday} style={{ ...navBtn, padding: '5px 14px', fontSize: 12, fontWeight: 700 }}>Today</button>
         <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>Click any cell to add an event</span>
-          <Button kind="ghost" size="sm" icon="download" onClick={onExportCSV} title="Export this week to Excel/CSV">Export CSV</Button>
-          <Button kind="ghost" size="sm" icon="printer" onClick={onExportPDF} title="Export this week to PDF">Export PDF</Button>
+          <Button kind="ghost" size="sm" icon="download" onClick={onExportCSV} title="Export the selected season to Excel/CSV">Export CSV</Button>
+          <Button kind="ghost" size="sm" icon="printer" onClick={onExportPDF} title="Export the selected season to PDF">Export PDF</Button>
         </span>
       </div>
 
