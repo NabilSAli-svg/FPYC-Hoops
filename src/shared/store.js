@@ -1317,12 +1317,12 @@ export const INITIAL_GAMES = [
   // 9:00-10:15, 10:15-11:30, 11:30-12:45.
   // Girls: 5 teams, 4 play (2 matchups) and 1 has a rotating bye (practice
   // slot instead) -- 12:45-2:00, 2:00-3:15, bye practice 3:15-4:30 (KJMS #1).
-  { id: 'g_78b_0102_a_kjms1', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '9:00 AM - 10:15 AM', opponent: 'Coach Greenzweig', location: 'KJMS #1', home: true, team: '7/8 Boys' },
-  { id: 'g_78b_0102_a_kjms2', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '9:00 AM - 10:15 AM', opponent: 'Coach Greenzweig', location: 'KJMS #2', home: true, team: '7/8 Boys' },
-  { id: 'g_78b_0102_b_kjms1', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '10:15 AM - 11:30 AM', opponent: 'Coach Schulte', location: 'KJMS #1', home: true, team: '7/8 Boys' },
-  { id: 'g_78b_0102_b_kjms2', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '10:15 AM - 11:30 AM', opponent: 'Coach Schulte', location: 'KJMS #2', home: true, team: '7/8 Boys' },
-  { id: 'g_78b_0102_c_kjms1', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '11:30 AM - 12:45 PM', opponent: 'Coach Watts', location: 'KJMS #1', home: true, team: '7/8 Boys' },
-  { id: 'g_78b_0102_c_kjms2', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '11:30 AM - 12:45 PM', opponent: 'Coach Watts', location: 'KJMS #2', home: true, team: '7/8 Boys' },
+  { id: 'g_78b_0102_a_kjms1', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '12:00 PM - 1:15 PM', opponent: 'Coach Greenzweig', location: 'KJMS #1', home: true, team: '7/8 Boys' },
+  { id: 'g_78b_0102_a_kjms2', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '12:00 PM - 1:15 PM', opponent: 'Coach Greenzweig', location: 'KJMS #2', home: true, team: '7/8 Boys' },
+  { id: 'g_78b_0102_b_kjms1', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '1:15 PM - 2:30 PM', opponent: 'Coach Schulte', location: 'KJMS #1', home: true, team: '7/8 Boys' },
+  { id: 'g_78b_0102_b_kjms2', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '1:15 PM - 2:30 PM', opponent: 'Coach Schulte', location: 'KJMS #2', home: true, team: '7/8 Boys' },
+  { id: 'g_78b_0102_c_kjms1', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '2:30 PM - 3:45 PM', opponent: 'Coach Watts', location: 'KJMS #1', home: true, team: '7/8 Boys' },
+  { id: 'g_78b_0102_c_kjms2', status: 'scheduled', month: 'Jan', date: 2, weekday: 'Sat', day: 'Sat, Jan 2', time: '2:30 PM - 3:45 PM', opponent: 'Coach Watts', location: 'KJMS #2', home: true, team: '7/8 Boys' },
   { id: 'g_78b_0109_a_kjms1', status: 'scheduled', month: 'Jan', date: 9, weekday: 'Sat', day: 'Sat, Jan 9', time: '9:00 AM - 10:15 AM', opponent: 'Coach Schulte', location: 'KJMS #1', home: true, team: '7/8 Boys' },
   { id: 'g_78b_0109_a_kjms2', status: 'scheduled', month: 'Jan', date: 9, weekday: 'Sat', day: 'Sat, Jan 9', time: '9:00 AM - 10:15 AM', opponent: 'Coach Schulte', location: 'KJMS #2', home: true, team: '7/8 Boys' },
   { id: 'g_78b_0109_b_kjms1', status: 'scheduled', month: 'Jan', date: 9, weekday: 'Sat', day: 'Sat, Jan 9', time: '10:15 AM - 11:30 AM', opponent: 'Coach Watts', location: 'KJMS #1', home: true, team: '7/8 Boys' },
