@@ -3,6 +3,7 @@ import { Card, Button, Icon, Display } from '../shared/index.js';
 import { useGames, usePractices, useGymPermits, useBlackoutDates, useCustomTeams, mergeTeamsInfo, ACTIVE_SPORTS } from '../shared/store.js';
 import { csvDownload } from '../shared/csvDownload.js';
 import { printMasterSchedule } from '../shared/printSheet.js';
+import { useIsMobile } from '../shared/useIsMobile.js';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -516,16 +517,17 @@ export default function MasterSchedulerView({ role, coachTeam }) {
 // ── Calendar tab ──────────────────────────────────────────────────────────────
 
 function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, blackoutMap, isDayPermitted, permittedWindows, teamsInfo, prevWeek, nextWeek, goToday, seasonColor, onCellClick, onEventClick, onExportCSV, onExportPDF }) {
+  const isMobile = useIsMobile();
   const today = isoDate(new Date());
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16, flexWrap: 'wrap' }}>
         <button onClick={prevWeek} style={navBtn}><Icon name="chevron-left"  size={18} /></button>
         <button onClick={nextWeek} style={navBtn}><Icon name="chevron-right" size={18} /></button>
-        <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, textTransform: 'uppercase', color: 'var(--court-navy)' }}>{weekLabel}</span>
+        <span style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? 15 : 18, textTransform: 'uppercase', color: 'var(--court-navy)' }}>{weekLabel}</span>
         <button onClick={goToday} style={{ ...navBtn, padding: '5px 14px', fontSize: 12, fontWeight: 700 }}>Today</button>
-        <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>Click any cell to add an event</span>
+        <span style={{ marginLeft: isMobile ? 0 : 'auto', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          {!isMobile && <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>Click any cell to add an event</span>}
           <Button kind="ghost" size="sm" icon="download" onClick={onExportCSV} title="Export the selected season to Excel/CSV">Export CSV</Button>
           <Button kind="ghost" size="sm" icon="printer" onClick={onExportPDF} title="Export the selected season to PDF">Export PDF</Button>
         </span>
@@ -538,11 +540,26 @@ function CalendarTab({ weekDays, weekLabel, facilities, eventsByDateFacility, bl
         <LegendItem color="rgba(10,31,61,0.07)"   border="var(--court-navy)"        label="Practice" />
       </div>
 
+      {isMobile && (
+        <div style={{ fontSize: 12, color: 'var(--fg-muted)', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 5 }}>
+          <Icon name="move-horizontal" size={13} /> Swipe to see more days — tap a cell to add an event
+        </div>
+      )}
+
+      {/*
+        Fixed table-layout + width:100% forces every day column to shrink to
+        fit the screen no matter how narrow it is, which is what made this
+        unreadable on mobile -- a 7-day-wide grid was squeezing each column
+        down to ~25px. On mobile the table instead sizes itself naturally
+        (auto layout, explicit per-column min-widths) so it overflows its
+        container and the wrapper's existing horizontal scroll kicks in,
+        keeping each day column wide enough to actually read.
+      */}
       <div style={{ overflowX: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed' }}>
+        <table style={{ width: isMobile ? 'auto' : '100%', borderCollapse: 'collapse', tableLayout: isMobile ? 'auto' : 'fixed' }}>
           <colgroup>
-            <col style={{ width: 150 }} />
-            {weekDays.map((_, i) => <col key={i} />)}
+            <col style={{ width: isMobile ? 110 : 150 }} />
+            {weekDays.map((_, i) => <col key={i} style={isMobile ? { width: 130 } : undefined} />)}
           </colgroup>
           <thead>
             <tr>
